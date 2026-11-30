@@ -81,6 +81,24 @@
   <link rel="preload" as="image" type="image/webp" href="assets/images/noren-portrait.webp" media="(orientation: portrait)" fetchpriority="high">
   <link rel="preload" as="image" type="image/webp" href="assets/images/noren-1600.webp" media="(orientation: landscape) and (max-width: 1439.98px)" fetchpriority="high">
   <link rel="preload" as="image" type="image/webp" href="assets/images/noren-2400.webp" media="(orientation: landscape) and (min-width: 1440px)" fetchpriority="high">
+  <script>
+    (function () {
+      if (location.hash) return;
+      var links = [].filter.call(document.querySelectorAll('link[rel="preload"][as="image"]'), function (link) { return window.matchMedia(link.media).matches; });
+      if (!links.length) return;
+      var root = document.documentElement;
+      var events = ["touchstart", "wheel", "keydown", "pointerdown"];
+      var release = function () {
+        root.classList.remove("bg-wait");
+        events.forEach(function (name) { window.removeEventListener(name, release); });
+      };
+      root.classList.add("bg-wait");
+      links[0].addEventListener("load", release);
+      links[0].addEventListener("error", release);
+      events.forEach(function (name) { window.addEventListener(name, release, { passive: true }); });
+      setTimeout(release, 4000);
+    })();
+  </script>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
   <link rel="alternate" hreflang="ja" href="https://www.menlabo-pattaya.com/">

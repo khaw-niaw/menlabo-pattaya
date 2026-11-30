@@ -3621,3 +3621,20 @@ body:has(.review-page) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* 2026-11-30 表示速度の改善：トップの最初の写真が届くまで、下の写真を読み込まない（build.py の HERO_FIRST_SCRIPT が .bg-wait を付け外しする） */
+.bg-wait body,
+.bg-wait .paper-section,
+.bg-wait .site-header--paper,
+.bg-wait .story,
+.bg-wait .seats,
+.bg-wait .gateway--access,
+.bg-wait .gateway--menu,
+.bg-wait .gateway--recommended {
+  background-image: none;
+}
+
+.bg-wait main > .hero ~ *,
+.bg-wait main:has(> .hero) ~ .site-footer {
+  content-visibility: hidden;
+}
