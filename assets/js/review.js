@@ -1,5 +1,5 @@
 (() => {
-  const REVIEW_ENDPOINT = "";
+  const REVIEW_ENDPOINT = "https://script.google.com/macros/s/AKfycbwwQCJDZ54dVT5gJ_P76s1ZAsG5jxDOl9MwrYD_THV5xiROrwU9B1bl4GWx0qjPxpCA-g/exec";
   // 空のときは段階1（下書きなし）。URLが入ったときだけ下書きボタンが出る。
   const DRAFT_ENDPOINT = (document.getElementById("review-result").dataset.draftEndpoint || "").trim();
   const form = document.getElementById("review-form");
@@ -94,12 +94,15 @@
     }
     const note = document.getElementById("review-note").value;
     summary.querySelector('[data-answer="q5"]').textContent = note || summary.dataset.empty;
-    // 下書きの材料は、選んだ項目か自由記入のどちらかがあるときだけ。何もなければ下書きは出さない。
-    const hasInput = note.trim() !== "" || ["q1", "q2", "q3", "q4"].some((question) => payload[question].length);
+    // 材料が少ないと同じ文面が続くので、下書きは3つ以上あるときだけ出す（自由記入は1つ、「特になし」は数えない）。
+    const materials = ["q1", "q2", "q3", "q4"].reduce(
+      (count, question) => count + payload[question].filter((key) => key !== "none").length,
+      note.trim() ? 1 : 0,
+    );
     lastPayload = Object.assign({}, payload, { note: note.trim().slice(0, 300) });
     draftArea.hidden = true;
     draftError.hidden = true;
-    draftBlock.hidden = !(DRAFT_ENDPOINT && hasInput);
+    draftBlock.hidden = !(DRAFT_ENDPOINT && materials >= 3);
     form.hidden = true;
     result.hidden = false;
     document.getElementById("review-result-title").focus();
