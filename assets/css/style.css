@@ -3617,6 +3617,19 @@ body:has(.review-page) {
   width: 26px;
 }
 
+/* スマホでは飾りの線を出さず、文字を中央に置く（2026-11-30 ちえと指示） */
+@media (max-width: 767px) {
+  .review-page .line-link {
+    padding-right: 16px;
+    padding-left: 16px;
+    text-align: center;
+  }
+
+  .review-page .line-link::after {
+    display: none;
+  }
+}
+
 .review-back {
   display: block;
   min-height: 44px;
