@@ -3660,25 +3660,22 @@ body:has(.review-page) {
 
 /* 2026-11-30 ちえと指示：道順の写真は番号と線で順番をつなぐ。スマホ・タブレットは左に縦の線、パソコンは4枚を横一列にして上に横の線 */
 .access-way__routes {
-  display: grid;
-  gap: 16px;
   max-width: var(--content-width);
   margin: 0 auto;
+  border-top: 1px solid var(--line);
 }
 
-/* 2026-11-30 ちえと指示：開閉ボタンは枠と丸い＋で、押せることが分かる大きさにする */
+.access-way__route {
+  border-bottom: 1px solid var(--line);
+}
+
 .access-way__route summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  min-height: 96px;
-  padding: 20px 28px;
-  border: 2px solid var(--ink);
-  background: #fff;
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1.5;
+  padding: 20px 0;
+  font-size: 22px;
   cursor: pointer;
   list-style: none;
 }
@@ -3687,48 +3684,32 @@ body:has(.review-page) {
   display: none;
 }
 
+/* 2026-11-30 ちえと指示：開閉の印は黒い丸。＋と−は文字でなく線で描き、丸の中央に揃える */
 .access-way__route summary::after {
-  content: "+";
-  display: grid;
-  flex: 0 0 52px;
-  place-items: center;
-  width: 52px;
-  height: 52px;
+  content: "";
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  color: #fff;
-  background: var(--ink);
-  font-family: sans-serif;
-  font-size: 32px;
-  font-weight: 400;
-  line-height: 1;
+  background:
+    linear-gradient(#fff, #fff) center / 20px 2px no-repeat,
+    linear-gradient(#fff, #fff) center / 2px 20px no-repeat,
+    var(--ink);
 }
 
 .access-way__route[open] summary::after {
-  content: "−";
+  background:
+    linear-gradient(#fff, #fff) center / 20px 2px no-repeat,
+    var(--ink);
 }
 
 .access-way__route summary:hover::after,
 .access-way__route summary:focus-visible::after {
-  background: var(--accent);
-}
-
-@media (max-width: 575px) {
-  .access-way__route summary {
-    min-height: 76px;
-    padding: 14px 16px;
-    font-size: 21px;
-  }
-
-  .access-way__route summary::after {
-    flex-basis: 44px;
-    width: 44px;
-    height: 44px;
-    font-size: 28px;
-  }
+  background-color: var(--accent);
 }
 
 .access-way__route .access-steps {
-  padding: 32px 0 40px;
+  padding: 16px 0 40px;
 }
 
 .access-steps {
