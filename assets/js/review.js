@@ -82,6 +82,15 @@
     }).catch(() => {});
   }
 
+  // 「特になし」は単独の答え。選ぶと同じ質問のほかが外れ、ほかを選ぶと「特になし」が外れる。
+  form.addEventListener("change", (event) => {
+    const picked = event.target;
+    if (!picked.matches('input[name="q3"], input[name="q4"]') || !picked.checked) return;
+    for (const other of form.querySelectorAll(`input[name="${picked.name}"]:checked`)) {
+      if (other !== picked && (picked.value === "none" || other.value === "none")) other.checked = false;
+    }
+  });
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (form.hidden) return;

@@ -3606,6 +3606,17 @@ body:has(.review-page) {
   margin-top: 20px;
 }
 
+/* このページの枠付きボタンは、飾りの線を枠の内側に収める */
+.review-page .line-link {
+  padding-right: 52px;
+  padding-left: 16px;
+}
+
+.review-page .line-link::after {
+  right: 14px;
+  width: 26px;
+}
+
 .review-back {
   display: block;
   min-height: 44px;
