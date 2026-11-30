@@ -3659,11 +3659,43 @@ body:has(.review-page) {
 }
 
 /* 2026-11-30 ちえと指示：道順の写真は番号と線で順番をつなぐ。スマホ・タブレットは左に縦の線、パソコンは4枚を横一列にして上に横の線 */
-.access-way__note {
+.access-way__routes {
   max-width: var(--content-width);
-  margin: 0 auto 32px;
-  font-size: 16px;
-  line-height: 1.9;
+  margin: 0 auto;
+  border-top: 1px solid var(--line);
+}
+
+.access-way__route {
+  border-bottom: 1px solid var(--line);
+}
+
+.access-way__route summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  font-size: 22px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.access-way__route summary::-webkit-details-marker {
+  display: none;
+}
+
+.access-way__route summary::after {
+  content: "+";
+  font-size: 24px;
+  line-height: 1;
+}
+
+.access-way__route[open] summary::after {
+  content: "−";
+}
+
+.access-way__route .access-steps {
+  padding: 16px 0 40px;
 }
 
 .access-steps {
@@ -3716,6 +3748,14 @@ body:has(.review-page) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+  .access-steps--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .access-steps {
+    row-gap: 48px;
+  }
+
   .access-steps .access-figure {
     padding: 52px 0 0;
   }
@@ -3727,5 +3767,10 @@ body:has(.review-page) {
     left: 32px;
     width: auto;
     height: 1px;
+  }
+
+  .access-steps:not(.access-steps--3) .access-figure:nth-child(4n)::after,
+  .access-steps--3 .access-figure:nth-child(3n)::after {
+    display: none;
   }
 }
