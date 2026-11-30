@@ -3622,7 +3622,7 @@ body:has(.review-page) {
   }
 }
 
-/* 2026-11-30 表示速度の改善：トップの最初の写真が届くまで、下の写真を読み込まない（build.py の HERO_FIRST_SCRIPT が .bg-wait を付け外しする） */
+/* 2026-11-30 表示速度の改善：トップの最初の写真が届くまで、下の背景写真を読み込まない（区画を隠す指定は画面のずれが出たので入れない。build.py の HERO_FIRST_SCRIPT が .bg-wait を付け外しする） */
 .bg-wait body,
 .bg-wait .paper-section,
 .bg-wait .site-header--paper,
@@ -3632,9 +3632,4 @@ body:has(.review-page) {
 .bg-wait .gateway--menu,
 .bg-wait .gateway--recommended {
   background-image: none;
-}
-
-.bg-wait main > .hero ~ *,
-.bg-wait main:has(> .hero) ~ .site-footer {
-  content-visibility: hidden;
 }
