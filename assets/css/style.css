@@ -1396,6 +1396,12 @@ html[lang="ja"] .intro h2 {
   font-size: clamp(28px, 7vw, 44px);
 }
 
+.menu-category__note {
+  margin: -24px 0 32px;
+  font-size: clamp(17px, 4vw, 20px);
+  line-height: 1.8;
+}
+
 .menu-photo-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
