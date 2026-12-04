@@ -1,0 +1,425 @@
+<!-- build.pyで生成。直接編集しない。部品は src/ を直す。 -->
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+
+  <!-- Google tag (gtag.js)：本番ドメインでだけ読み込む（手元の確認やVercelのプレビューで本番の解析を汚さないため。2026-11-11 Claude） -->
+  <script id="google-tag" data-ga4-id="G-L9W79GXPE1" data-production-host="www.menlabo-pattaya.com">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var tag = document.getElementById("google-tag");
+      var id = tag.dataset.ga4Id;
+      if (!id || location.hostname !== tag.dataset.productionHost) return;
+      // 2026-11-17 ちえと承認（GA4点検）：手元の確認画面や確認用URLから本番へ移ったタブは、そのタブの間ずっと計測しない
+      try {
+        var from = document.referrer ? new URL(document.referrer).hostname : "";
+        if (/^(localhost|127\.0\.0\.1)$|\.local$|\.vercel\.app$/.test(from)) sessionStorage.setItem("menlabo_internal", "1");
+        if (sessionStorage.getItem("menlabo_internal") === "1") return;
+      } catch (error) {}
+      // 2026-12-04 サイト分析スレッドの依頼：① 言語の自動振り分けの前に保存した元の参照元を、移動後のページで渡す（使ったら消す。無ければ何もしない）
+      // ② ?internal=1 で一度開いた端末は traffic_type=internal を付けて送る（送らないのではなく印を付け、GA4のフィルタで除外する）
+      var config = {};
+      try {
+        var originalReferrer = sessionStorage.getItem("menlabo_orig_ref");
+        if (originalReferrer) {
+          config.page_referrer = originalReferrer;
+          sessionStorage.removeItem("menlabo_orig_ref");
+        }
+      } catch (error) {}
+      try {
+        if (new URLSearchParams(location.search).get("internal") === "1") localStorage.setItem("menlabo_internal_device", "1");
+        if (localStorage.getItem("menlabo_internal_device") === "1") config.traffic_type = "internal";
+      } catch (error) {}
+      gtag("js", new Date());
+      gtag("config", id, config);
+      // 2026-11-18 ちえと承認（表示速度）：タグ本体は、最初の画面を出し終えてから読み込む。
+      // 読み込み完了の3秒後か、最初の操作（タップ・スクロール・キー）か、ページを離れるときの早いほう。それまでのイベントは dataLayer にたまり、読み込み後に送られる
+      var started = false;
+      var start = function () {
+        if (started) return;
+        started = true;
+        var loader = document.createElement("script");
+        loader.async = true;
+        loader.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+        document.head.appendChild(loader);
+      };
+      ["pointerdown", "touchstart", "keydown", "scroll"].forEach(function (name) {
+        window.addEventListener(name, start, { once: true, passive: true });
+      });
+      window.addEventListener("load", function () { setTimeout(start, 3000); });
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") start(); });
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在芭提雅Soi Buakhao的Tree Town，可以吃到由大阪阿波座Menlabo Yuisou的Yuya Tsujita先生指导制作的鸡汤拉面。有清澈鸡汤的盐味和酱油味，也有浓郁的鸡白汤。午餐晚餐都是11:00–24:00。">
+  <meta name="theme-color" content="#171817">
+  <title>芭提雅拉面｜大阪阿波座拉面师傅指导制作的鸡汤拉面｜大阪居酒屋 MENLABO酒場</title>
+  <link rel="canonical" href="https://www.menlabo-pattaya.com/zh/ramen">
+  <meta property="og:title" content="芭提雅拉面｜大阪阿波座拉面师傅指导制作的鸡汤拉面｜大阪居酒屋 MENLABO酒場">
+  <meta property="og:description" content="在芭提雅Soi Buakhao的Tree Town，可以吃到由大阪阿波座Menlabo Yuisou的Yuya Tsujita先生指导制作的鸡汤拉面。有清澈鸡汤的盐味和酱油味，也有浓郁的鸡白汤。午餐晚餐都是11:00–24:00。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.menlabo-pattaya.com/zh/ramen">
+  <meta property="og:image" content="https://www.menlabo-pattaya.com/assets/images/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="芭提雅拉面｜大阪阿波座拉面师傅指导制作的鸡汤拉面｜大阪居酒屋 MENLABO酒場">
+  <meta name="twitter:description" content="在芭提雅Soi Buakhao的Tree Town，可以吃到由大阪阿波座Menlabo Yuisou的Yuya Tsujita先生指导制作的鸡汤拉面。有清澈鸡汤的盐味和酱油味，也有浓郁的鸡白汤。午餐晚餐都是11:00–24:00。">
+  <meta name="twitter:image" content="https://www.menlabo-pattaya.com/assets/images/ogp.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 2026-11-17 表示速度の改善：文字（Googleフォント）の読み込みで表示を止めない -->
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+  <link rel="alternate" hreflang="ja" href="https://www.menlabo-pattaya.com/ramen">
+  <link rel="alternate" hreflang="th" href="https://www.menlabo-pattaya.com/th/ramen">
+  <link rel="alternate" hreflang="en" href="https://www.menlabo-pattaya.com/en/ramen">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.menlabo-pattaya.com/zh/ramen">
+  <link rel="alternate" hreflang="x-default" href="https://www.menlabo-pattaya.com/ramen">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh-Hans",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "可以加面吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不提供加面。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "辣吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "收尾淋上的香味油里有辣椒，所以只有一点辣。怕辣的话，请在点餐时告诉我们。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "拉面符合清真饮食要求吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不符合。我们的叉烧是用猪肉做的。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "拉面几点可以吃？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "营业时间11:00–24:00，白天和晚上都可以点。最后入店、最后点餐时间为23:40，休息日为周二。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "深夜也能吃吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。拉面供应到24:00。最后入店、最后点餐时间为23:40。喝完酒后，也欢迎来一碗收尾。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "一个人也可以来用餐吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。吧台有6个座位，一个人也能轻松入座。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "菜单有日语以外的版本吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "有日语、英语和泰语的菜单。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-key="skip-main">跳至主要内容</a>
+
+  <header class="site-header" aria-label="网站导航">
+    <a class="site-logo site-logo--named" href="/zh" aria-label="MENLABO酒場首页">
+      <img src="../assets/images/menlabo-logo-mark-kana-white.svg" alt="MENLABO酒場" width="82" height="82"><span class="site-logo__name">MENLABO酒場</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      <a href="/zh" data-key="nav-about">了解MENLABO</a>
+      <a href="/zh/menu" data-key="nav-menu">菜单</a>
+      
+      <a href="/zh/access" data-key="nav-access">交通信息</a>
+      <a href="/zh" data-key="nav-news">最新消息</a>
+    </nav>
+
+    <div class="desktop-actions">
+      <a href="tel:+66961479518" data-action="phone" data-key="action-phone">电话</a>
+      <a href="https://lin.ee/7GQmsKU" data-action="line" data-key="action-line">LINE</a>
+      <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" target="_blank" rel="noopener noreferrer" data-key="action-map">地图</a>
+    </div>
+
+    <nav class="header-language-links" aria-label="语言选择">
+      <a href="/ramen" lang="ja" data-lang="ja" aria-label="日本語" data-key="lang-ja">JP</a>
+      <a href="/th/ramen" lang="th" data-lang="th" aria-label="ไทย" data-key="lang-th">TH</a>
+      <a href="/en/ramen" lang="en" data-lang="en" aria-label="English" data-key="lang-en">EN</a>
+      <a href="/zh/ramen" lang="zh-Hans" data-lang="zh" aria-current="page" aria-label="简体中文" data-key="lang-zh">简</a>
+    </nav>
+
+    <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false" data-open-label="菜单" data-close-label="关闭">
+      <span class="menu-button__label" data-key="menu-open">菜单</span>
+      <span class="menu-button__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="移动端菜单">
+      <a href="/zh" data-key="nav-about">了解MENLABO</a>
+      <a href="/zh/menu" data-key="nav-menu">菜单</a>
+      
+      <a href="/zh/access" data-key="nav-access">交通信息</a>
+      <a href="/zh" data-key="nav-news">最新消息</a>
+    </nav>
+    <div class="mobile-menu__actions">
+      <a href="tel:+66961479518" data-action="phone" data-key="action-phone">电话</a>
+      <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" target="_blank" rel="noopener noreferrer" data-key="action-map">地图</a>
+    </div>
+    <nav class="header-language-links header-language-links--mobile" aria-label="语言选择">
+      <a href="/ramen" lang="ja" data-lang="ja" aria-label="日本語" data-key="lang-ja">JP</a>
+      <a href="/th/ramen" lang="th" data-lang="th" aria-label="ไทย" data-key="lang-th">TH</a>
+      <a href="/en/ramen" lang="en" data-lang="en" aria-label="English" data-key="lang-en">EN</a>
+      <a href="/zh/ramen" lang="zh-Hans" data-lang="zh" aria-current="page" aria-label="简体中文" data-key="lang-zh">简</a>
+    </nav>
+  </div>
+
+
+  <main id="main" class="about-page ramen-page">
+    <!-- 2026-11-17 ちえと承認：ラーメンで探した人の受け皿のページ。物語は 05_Projects/MENLABO/2026-11-17_ラーメンページ_事前調査とストーリー案.md -->
+    <section class="access-hero about-hero ramen-hero" aria-labelledby="page-title">
+      <div class="access-hero__shade" aria-hidden="true"></div>
+      <div class="access-hero__content about-hero__content">
+        <h1 id="page-title" data-key="page-heading"><span>在芭提雅，来一碗大阪阿波座的鸡汤拉面</span></h1>
+        <p class="ramen-hero__lead" data-key="page-lead">这款鸡汤拉面由大阪阿波座Menlabo Yuisou的店主Yuya Tsujita先生指导制作。无论中午还是晚上，都能在Soi Buakhao的Tree Town吃到。</p>
+        <dl class="ramen-hero__glance" aria-label="地点">
+          <div><dt data-key="glance-place-label">地点</dt><dd data-key="glance-place">Soi Buakhao，Tree Town内</dd></div>
+          <div><dt data-key="glance-hours-label">营业时间</dt><dd data-key="glance-hours">11:00–24:00（周二休息）</dd></div>
+          <div><dt data-key="glance-price-label">一碗的价格</dt><dd><span class="line" data-key="glance-price-tanrei">清汤 179泰铢起</span><span class="line" data-key="glance-price-paitan">鸡白汤 159泰铢起</span><span class="note" data-key="glance-price-note">价格因配料而异（含VAT）</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="story" class="about-story photo-section ramen-story" aria-labelledby="ramen-story-title">
+      <div class="about-story__shade" aria-hidden="true"></div>
+      <div class="about-story__content reveal">
+        <h2 id="ramen-story-title" data-key="story-heading"><span>从一碗拉面开始的店</span></h2>
+        <p data-key="story-body">2024年3月，MENLABO在芭提雅开了一家拉面店，最初只卖一款用鸡清汤做的清汤鸡盐拉面。当时芭提雅以猪骨汤底为主，用鸡熬出的清澈汤底很少见。吃过的客人把它推荐给别人，称它是“藏在Soi Buakhao的拉面店”，知道这家店的人也渐渐多了起来。</p>
+        <h3 class="ramen-story__supervisor-heading" data-key="supervisor-heading"><span>由大阪阿波座的Yuya</span><span>Tsujita先生指导制作</span></h3>
+        <p data-key="supervisor-body">Tsujita先生是大阪阿波座拉面店“Menlabo Yuisou”的店主，一直在做能突出鸡肉鲜味的拉面。MENLABO是“Menlabo Yuisou”的海外店，在芭提雅从拉面店起步。如今已成为一家大阪风味的居酒屋，拉面仍由Tsujita先生指导制作。</p>
+        <p class="ramen-story__link"><a href="https://www.instagram.com/menlabo_yuisou/" target="_blank" rel="noopener noreferrer" data-key="supervisor-instagram">Menlabo Yuisou的Instagram</a></p>
+      </div>
+    </section>
+
+    <section id="bowls" class="ramen-bowls paper-section" aria-labelledby="ramen-bowls-title">
+      <div class="ramen-bowls__wrap">
+      <div class="ramen-bowls__inner reveal">
+        <h2 id="ramen-bowls-title" data-key="bowls-heading">四款拉面</h2>
+        <p class="ramen-bowls__lead" data-key="bowls-lead"><span class="sentence">有两种汤底可选：一种是清澈的鸡汤“清汤”，另一种是用鸡慢慢熬成的浓郁“鸡白汤”。</span><span class="sentence">每种汤底都有盐味和酱油味。</span></p>
+      </div>
+      <div class="recommended-grid ramen-grid reveal">
+        <article class="recommended-card" data-menu-id="ME005">
+          <img src="../assets/images/recommended-shoyu.jpg" alt="清汤鸡汤拉面（酱油）" width="1600" height="1067" loading="lazy">
+          <div class="recommended-card__body"><h3>清汤鸡汤拉面（酱油）</h3><p class="menu-item__price">179</p></div>
+          <p class="recommended-card__description" data-key="description-me005">清澈的鸡汤用酱油调味，回味清爽。喝完酒来一碗收尾也很合适。</p>
+        </article>
+        <article class="recommended-card" data-menu-id="ME001">
+          <img src="../assets/images/recommended-shio.jpg" alt="清汤鸡汤拉面（盐味）" width="1600" height="1067" loading="lazy">
+          <div class="recommended-card__body"><h3>清汤鸡汤拉面（盐味）</h3><p class="menu-item__price">179</p></div>
+          <p class="recommended-card__description" data-key="description-me001">同样的鸡汤，只用盐调味，最能尝出鸡汤本身的鲜味。MENLABO就是从这一碗开始的。</p>
+        </article>
+        <article class="recommended-card" data-menu-id="ME009">
+          <img src="../assets/images/recommended-paitan-shio.jpg" alt="浓郁鸡白汤拉面（盐味）" width="1600" height="1067" loading="lazy">
+          <div class="recommended-card__body"><h3>浓郁鸡白汤拉面（盐味）</h3><p class="menu-item__price">159</p></div>
+          <p class="recommended-card__description" data-key="description-me009">鸡白汤慢火熬成，再用盐调味。汤底浓稠醇厚，适合想吃浓一点的时候。</p>
+        </article>
+        <article class="recommended-card" data-menu-id="ME013">
+          <img src="../assets/images/recommended-paitan-shoyu.jpg" alt="浓郁鸡白汤拉面（酱油）" width="1600" height="1067" loading="lazy">
+          <div class="recommended-card__body"><h3>浓郁鸡白汤拉面（酱油）</h3><p class="menu-item__price">159</p></div>
+          <p class="recommended-card__description" data-key="description-me013">酱油为鸡白汤增添了醇厚的滋味，浓郁和香气一次满足。</p>
+        </article>
+      </div>
+      <p class="ramen-bowls__note" data-key="jan-men-note">店里也有Jan面（ジャン麺）。这道面起源于日本高知县四万十町，浇头用韭菜和蛋花勾芡，浓稠鲜辣。MENLABO用半熟叉烧代替内脏，辣度较温和。</p>
+      <p class="ramen-bowls__note" data-key="bowls-price-note">所列价格为普通份拉面的价格。另有“特制”和“特制Special”两款，价格各不相同。图片仅供参考，实际摆盘会因所选配料而异。</p>
+      <p class="vat-note" data-key="vat-note">价格均为泰铢（含VAT）</p>
+      </div>
+    </section>
+
+    <section id="craft" class="about-craft paper-section" aria-labelledby="craft-title">
+      <h2 id="craft-title" class="about-craft__heading reveal" data-key="craft-heading"><span>拉面的讲究</span></h2>
+      <div class="about-craft__list">
+        <article class="craft-feature reveal">
+          <figure class="craft-feature__media">
+            <img src="../assets/images/recommended-shio.jpg" alt="盐味清汤拉面，鸡汤清澈见底" width="1600" height="1067" loading="lazy">
+          </figure>
+          <div class="craft-feature__body">
+            <h3 data-key="craft-dashi-heading">鸡汤</h3>
+            <p data-key="craft-dashi-body">清汤的汤底，是每天早上在店里用鸡骨熬制的鸡汤。浓郁的鸡白汤则是另外熬煮的。</p>
+          </div>
+        </article>
+
+        <article class="craft-feature reveal">
+          <figure class="craft-feature__media">
+            <img src="../assets/images/recommended-shoyu.jpg" alt="酱油味清汤拉面，鸡汤中加入了调味汁（kaeshi）" width="1616" height="1080" loading="lazy">
+          </figure>
+          <div class="craft-feature__body">
+            <h3 data-key="craft-kaeshi-heading">调味汁（kaeshi）</h3>
+            <p data-key="craft-kaeshi-body">决定汤底风味的调味汁（kaeshi），按独家配方制作，从日本进口。</p>
+          </div>
+        </article>
+
+        <article class="craft-feature reveal">
+          <figure class="craft-feature__media">
+            <img src="../assets/images/tanrei-tori-shoyu-soba-regular.jpg" alt="酱油味清汤拉面，淋有香味油" width="1600" height="1069" loading="lazy">
+          </figure>
+          <div class="craft-feature__body">
+            <h3 data-key="craft-oil-heading">香味油</h3>
+            <p data-key="craft-oil-body">收尾淋上的香味油，用了橙皮和辣椒，带有淡淡的柑橘香和一丝辣味。怕辣的话，请在点餐时告诉我们。</p>
+          </div>
+        </article>
+
+        <article class="craft-feature reveal">
+          <figure class="craft-feature__media">
+            <img src="../assets/images/recommended-paitan-shio.jpg" alt="盐味鸡白汤拉面，搭配细面" width="1600" height="1067" loading="lazy">
+          </figure>
+          <div class="craft-feature__body">
+            <h3 data-key="craft-noodle-heading">细面</h3>
+            <p data-key="craft-noodle-body">我们的细面由一家来自札幌的制面公司在泰国生产。这家公司自2011年起就在泰国制面，以与日本相同的品质为优势。清汤和鸡白汤拉面都用这款细面。</p>
+          </div>
+        </article>
+
+        <article class="craft-feature reveal">
+          <figure class="craft-feature__media">
+            <img src="../assets/images/rare-chashu.jpg" alt="一盘半熟叉烧" width="1600" height="1067" loading="lazy">
+          </figure>
+          <div class="craft-feature__body">
+            <h3 data-key="craft-chashu-heading">半熟叉烧</h3>
+            <p data-key="craft-chashu-body">选用猪梅花肉，在65–70℃的水中慢煮3小时20分钟。低温慢煮，所以口感柔嫩多汁，不会盖过鸡汤的味道。</p>
+          </div>
+        </article>
+
+        <article class="craft-feature reveal">
+          <figure class="craft-feature__media">
+            <img src="../assets/images/access-interior.jpg" alt="设有吧台座位的店内" width="1200" height="800" loading="lazy">
+          </figure>
+          <div class="craft-feature__body">
+            <h3 data-key="craft-counter-heading">一个人也可以</h3>
+            <p data-key="craft-counter-body">吧台有6个座位，一个人也能轻松入座。菜单有日语、英语和泰语。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="day-night" class="paper-section ramen-daynight" aria-labelledby="ramen-daynight-title">
+      <div class="ramen-daynight__inner reveal">
+        <h2 id="ramen-daynight-title" data-key="daynight-heading"><span>白天晚上，都有拉面</span></h2>
+        <p data-key="daynight-body">中午可以搭配定食一起吃。晚上可以先点几道大阪居酒屋小菜，最后再来一碗拉面收尾。这是MENLABO推荐的吃法。</p>
+        <div class="ramen-daynight__links">
+          <a class="line-link" href="/zh/menu" data-key="view-night">查看晚餐菜单</a>
+          <a class="line-link" href="/zh" data-key="view-lunch">查看午餐</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="delivery" class="paper-section ramen-delivery" aria-labelledby="ramen-delivery-title">
+      <div class="ramen-delivery__inner reveal">
+        <h2 id="ramen-delivery-title" data-key="delivery-heading">外卖</h2>
+        <p data-key="delivery-body">可通过Grab和LINE MAN点餐。鸡白汤冷了会凝固，所以只在店内供应。</p>
+        <p class="delivery-bar"><a class="delivery-link" href="https://r.grab.com/o/40x4inVZ" target="_blank" rel="noopener noreferrer" data-delivery="grab">Grab</a><a class="delivery-link" href="https://www.wongnai.com/delivery/businesses/2863391mU/order" target="_blank" rel="noopener noreferrer" data-delivery="lineman">LINE MAN</a></p>
+      </div>
+    </section>
+
+    <section id="faq" class="about-amenities paper-section ramen-faq" aria-labelledby="ramen-faq-title">
+      <div class="about-amenities__inner reveal">
+        <h2 id="ramen-faq-title" data-key="faq-heading">常见问题</h2>
+        <dl class="ramen-faq__list">
+          <div><dt data-key="faq-q1">可以加面吗？</dt><dd data-key="faq-a1">不提供加面。</dd></div>
+          <div><dt data-key="faq-q2">辣吗？</dt><dd data-key="faq-a2">收尾淋上的香味油里有辣椒，所以只有一点辣。怕辣的话，请在点餐时告诉我们。</dd></div>
+          <div><dt data-key="faq-q3">拉面符合清真饮食要求吗？</dt><dd data-key="faq-a3">不符合。我们的叉烧是用猪肉做的。</dd></div>
+          <div><dt data-key="faq-q4">拉面几点可以吃？</dt><dd data-key="faq-a4">营业时间11:00–24:00，白天和晚上都可以点。最后入店、最后点餐时间为23:40，休息日为周二。</dd></div>
+          <div><dt data-key="faq-q5">深夜也能吃吗？</dt><dd data-key="faq-a5">可以。拉面供应到24:00。最后入店、最后点餐时间为23:40。喝完酒后，也欢迎来一碗收尾。</dd></div>
+          <div><dt data-key="faq-q6">一个人也可以来用餐吗？</dt><dd data-key="faq-a6">可以。吧台有6个座位，一个人也能轻松入座。</dd></div>
+          <div><dt data-key="faq-q7">菜单有日语以外的版本吗？</dt><dd data-key="faq-a7">有日语、英语和泰语的菜单。</dd></div>
+        </dl>
+        <a class="line-link" href="/zh/access" data-key="view-access">前往店里的路线</a>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="footer-heading">
+      <img src="../assets/images/menlabo-logo-mark-kana-red.svg" alt="MENLABO酒場" width="108" height="108" loading="lazy">
+      <h2 data-key="store-info-heading">店铺信息</h2>
+    </div>
+
+    <dl class="store-table">
+      <div><dt data-key="label-store">店名</dt><dd data-key="store-name">大阪居酒屋 MENLABO酒場</dd></div>
+      <div><dt data-key="label-former-name">原店名</dt><dd data-key="store-former-name">麺LABO</dd></div>
+      <div><dt data-key="label-address">地址</dt><dd data-key="store-address">502/22 Soi Buakhao, Pattaya City, Bang Lamung, Chon Buri 20150</dd></div>
+      <div><dt data-key="label-landmark">位置</dt><dd data-key="store-landmark">位于Tree Town内，认准挂着灯笼的黑色建筑</dd></div>
+      <div><dt data-key="label-hours">营业时间</dt><dd><span data-key="hours-lunch">午餐 11:00–15:00（定食与拉面）</span><span data-key="hours-night">晚餐 15:00–24:00（全部菜单）</span></dd></div>
+      <div><dt data-key="label-last-entry">最晚入店及点单时间</dt><dd data-key="last-entry-pending">23:40</dd></div>
+      <div><dt data-key="label-closed">休息日</dt><dd data-key="closed-day">周二</dd></div>
+      <div><dt data-key="label-payment">支付方式</dt><dd data-key="payment-methods">现金、PromptPay（QR）与信用卡（VISA / Master / Alipay / UnionPay / JCB）</dd></div>
+      <div><dt data-key="label-delivery">外卖</dt><dd class="delivery-links"><a class="delivery-link" href="https://r.grab.com/o/40x4inVZ" target="_blank" rel="noopener noreferrer" data-delivery="grab">Grab</a><a class="delivery-link" href="https://www.wongnai.com/delivery/businesses/2863391mU/order" target="_blank" rel="noopener noreferrer" data-delivery="lineman">LINE MAN</a></dd></div>
+      <div><dt data-key="label-parking">停车</dt><dd data-key="parking-value">有停车位（每小时30泰铢）</dd></div>
+    </dl>
+
+    <div class="footer-contact">
+      <p data-key="phone-guidance">预订与咨询</p>
+      <a href="tel:+66961479518" data-action="phone"><span data-key="phone-number" data-value="phone">+66 96-147-9518</span></a>
+    </div>
+
+    <nav class="social-links" aria-label="社交媒体">
+      <a href="https://www.instagram.com/menlabo.pattaya/" data-action="instagram" target="_blank" rel="noopener noreferrer" data-key="social-instagram">Instagram</a>
+      <a href="https://www.facebook.com/menlabo.pattaya" data-action="facebook" target="_blank" rel="noopener noreferrer" data-key="social-facebook">Facebook</a>
+      <a href="https://x.com/menlabo_sakaba" data-action="x" target="_blank" rel="noopener noreferrer" data-key="social-x">X</a>
+    </nav>
+
+    <nav class="language-links" aria-label="语言选择">
+      <a href="/ramen" lang="ja" data-lang="ja" aria-label="日本語" data-key="lang-ja">日本語</a>
+      <a href="/th/ramen" lang="th" data-lang="th" aria-label="ไทย" data-key="lang-th">ไทย</a>
+      <a href="/en/ramen" lang="en" data-lang="en" aria-label="English" data-key="lang-en">English</a>
+      <a href="/zh/ramen" lang="zh-Hans" data-lang="zh" aria-current="page" aria-label="简体中文" data-key="lang-zh">简体中文</a>
+    </nav>
+
+    <nav class="legal-links" aria-label="运营信息">
+      <a href="/zh/access" data-key="nav-access">交通信息</a>
+      <a href="/zh" data-key="link-company">公司信息</a>
+      <a href="/zh" data-key="link-privacy">隐私政策</a>
+    </nav>
+
+    <p class="copyright" data-key="copyright">© MENLABO酒場</p>
+  </footer>
+
+
+  <nav class="mobile-actions" aria-label="联系方式">
+    <a href="tel:+66961479518" data-action="phone" data-key="action-phone">电话</a>
+    <a href="https://lin.ee/7GQmsKU" data-action="line" data-key="action-line">LINE</a>
+    <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" target="_blank" rel="noopener noreferrer" data-key="action-map">地图</a>
+  </nav>
+
+</body>
+</html>
