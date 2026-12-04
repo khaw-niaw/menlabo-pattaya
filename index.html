@@ -10,6 +10,10 @@
         if (/bot|crawl|spider|slurp|Google-InspectionTool|Lighthouse/i.test(navigator.userAgent)) return;
         if (location.pathname !== "/" || sessionStorage.getItem("langRedirected")) return;
         sessionStorage.setItem("langRedirected", "1");
+        // 2026-12-04 サイト分析スレッドの依頼：移動後のページの参照元が自サイトになりGA4で「直接」になるため、元の参照元を残す（自サイト内からの訪問は残さない）
+        try {
+          if (document.referrer && new URL(document.referrer).hostname !== location.hostname) sessionStorage.setItem("menlabo_orig_ref", document.referrer);
+        } catch (_refError) {}
         var pref = localStorage.getItem("langPref");
         var lang = (pref || (navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
         var keep = location.search + location.hash;
@@ -34,8 +38,22 @@
         if (/^(localhost|127\.0\.0\.1)$|\.local$|\.vercel\.app$/.test(from)) sessionStorage.setItem("menlabo_internal", "1");
         if (sessionStorage.getItem("menlabo_internal") === "1") return;
       } catch (error) {}
+      // 2026-12-04 サイト分析スレッドの依頼：① 言語の自動振り分けの前に保存した元の参照元を、移動後のページで渡す（使ったら消す。無ければ何もしない）
+      // ② ?internal=1 で一度開いた端末は traffic_type=internal を付けて送る（送らないのではなく印を付け、GA4のフィルタで除外する）
+      var config = {};
+      try {
+        var originalReferrer = sessionStorage.getItem("menlabo_orig_ref");
+        if (originalReferrer) {
+          config.page_referrer = originalReferrer;
+          sessionStorage.removeItem("menlabo_orig_ref");
+        }
+      } catch (error) {}
+      try {
+        if (new URLSearchParams(location.search).get("internal") === "1") localStorage.setItem("menlabo_internal_device", "1");
+        if (localStorage.getItem("menlabo_internal_device") === "1") config.traffic_type = "internal";
+      } catch (error) {}
       gtag("js", new Date());
-      gtag("config", id);
+      gtag("config", id, config);
       // 2026-11-18 ちえと承認（表示速度）：タグ本体は、最初の画面を出し終えてから読み込む。
       // 読み込み完了の3秒後か、最初の操作（タップ・スクロール・キー）か、ページを離れるときの早いほう。それまでのイベントは dataLayer にたまり、読み込み後に送られる
       var started = false;
