@@ -3799,3 +3799,15 @@ body:has(.review-page) {
     display: none;
   }
 }
+
+/* 2026-12-04 トップ本文から /ramen への内部リンク（居酒屋の軸を崩さないよう、ヘッダーではなく本文の一文の下に控えめに置く） */
+.day-night .day-night__ramen {
+  margin: 12px auto 0;
+  text-align: center;
+  font-size: 16px;
+}
+
+.day-night__ramen a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
