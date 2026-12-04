@@ -20,7 +20,6 @@
         var target = lang.indexOf("ja") === 0 ? "" :
           lang.indexOf("th") === 0 ? "th" :
           (pref === "zh" || lang === "zh-cn" || lang === "zh-sg" || lang.indexOf("zh-hans") === 0) ? "zh" : "en";
-        
         if (target) location.replace("/" + target + keep);
       } catch (_error) {}
     })();
