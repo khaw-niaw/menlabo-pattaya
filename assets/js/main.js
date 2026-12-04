@@ -156,7 +156,8 @@ function menuLinkPage(pathname) {
 }
 
 function menuPageFromPath(pathname) {
-  const match = pathname.match(/\/(menu|lunch|recommended|drinks)(?:\.html)?\/?$/);
+  // 2026-12-04 サイト分析スレッドの依頼：ramen も menu_view に数える（menuLinkPage と同じ並び。イベント名・パラメータ名は変えない）
+  const match = pathname.match(/\/(menu|lunch|recommended|drinks|ramen)(?:\.html)?\/?$/);
   return match ? match[1] : "";
 }
 
