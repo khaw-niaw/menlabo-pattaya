@@ -8,7 +8,7 @@
       try {
         // 2026-11-11 GSC調査：Googlebotが英語環境で / → /en に飛ばされ、/en が / の重複扱いになっていた。クローラーは振り分けない
         if (/bot|crawl|spider|slurp|Google-InspectionTool|Lighthouse/i.test(navigator.userAgent)) return;
-        if (location.pathname !== "/" || sessionStorage.getItem("langRedirected")) return;
+        if (location.pathname.replace(/\.html$/, "") !== "/" || sessionStorage.getItem("langRedirected")) return;
         sessionStorage.setItem("langRedirected", "1");
         // 2026-12-04 サイト分析スレッドの依頼：移動後のページの参照元が自サイトになりGA4で「直接」になるため、元の参照元を残す（自サイト内からの訪問は残さない）
         try {
@@ -20,6 +20,7 @@
         var target = lang.indexOf("ja") === 0 ? "" :
           lang.indexOf("th") === 0 ? "th" :
           (pref === "zh" || lang === "zh-cn" || lang === "zh-sg" || lang.indexOf("zh-hans") === 0) ? "zh" : "en";
+        
         if (target) location.replace("/" + target + keep);
       } catch (_error) {}
     })();
@@ -382,6 +383,7 @@
         </figure>
       </div>
       <p class="day-night__note reveal" data-key="day-night-note">ラーメンだけでなく、酒と料理をゆっくり楽しめる大阪居酒屋です。</p>
+      <p class="day-night__ramen reveal"><a href="/ramen" data-key="day-night-ramen-link">締めのラーメンを見る</a></p>
     </section>
 
     <section class="seats photo-section" aria-labelledby="seats-title">

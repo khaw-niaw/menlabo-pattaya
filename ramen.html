@@ -3,7 +3,28 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-
+  <script>
+    (function () {
+      try {
+        // 2026-11-11 GSC調査：Googlebotが英語環境で / → /en に飛ばされ、/en が / の重複扱いになっていた。クローラーは振り分けない
+        if (/bot|crawl|spider|slurp|Google-InspectionTool|Lighthouse/i.test(navigator.userAgent)) return;
+        if (location.pathname.replace(/\.html$/, "") !== "/ramen" || sessionStorage.getItem("langRedirected")) return;
+        sessionStorage.setItem("langRedirected", "1");
+        // 2026-12-04 サイト分析スレッドの依頼：移動後のページの参照元が自サイトになりGA4で「直接」になるため、元の参照元を残す（自サイト内からの訪問は残さない）
+        try {
+          if (document.referrer && new URL(document.referrer).hostname !== location.hostname) sessionStorage.setItem("menlabo_orig_ref", document.referrer);
+        } catch (_refError) {}
+        var pref = localStorage.getItem("langPref");
+        var lang = (pref || (navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+        var keep = location.search + location.hash;
+        var target = lang.indexOf("ja") === 0 ? "" :
+          lang.indexOf("th") === 0 ? "th" :
+          (pref === "zh" || lang === "zh-cn" || lang === "zh-sg" || lang.indexOf("zh-hans") === 0) ? "zh" : "en";
+        if (target === "zh") target = "en";
+        if (target) location.replace("/" + target + "/ramen" + keep);
+      } catch (_error) {}
+    })();
+  </script>
   <!-- Google tag (gtag.js)：本番ドメインでだけ読み込む（手元の確認やVercelのプレビューで本番の解析を汚さないため。2026-11-11 Claude） -->
   <script id="google-tag" data-ga4-id="G-L9W79GXPE1" data-production-host="www.menlabo-pattaya.com">
     window.dataLayer = window.dataLayer || [];
