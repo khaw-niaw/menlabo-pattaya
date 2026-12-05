@@ -85,6 +85,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.menlabo-pattaya.com/zh/lunch</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.menlabo-pattaya.com/recommended</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
