@@ -14,7 +14,31 @@
   const draftError = document.getElementById("review-draft-error");
   const draftStatus = document.getElementById("review-draft-status");
 
+  const submitDraft = document.getElementById("review-submit-draft");
+  const submitPlain = document.getElementById("review-submit");
+  const needMore = document.getElementById("review-need");
+  const draftLead = document.getElementById("review-draft-lead");
+
+  // 材料が少ないと同じ文面が続くので、下書きは3つ以上あるときだけ作る（自由記入は1つ、「特になし」は数えない）。
+  function countMaterials() {
+    const picked = form.querySelectorAll('input[type="checkbox"]:checked:not([value="none"])').length;
+    return picked + (document.getElementById("review-note").value.trim() ? 1 : 0);
+  }
+
+  function updateButtons() {
+    if (!DRAFT_ENDPOINT) return;
+    const enough = countMaterials() >= 3;
+    submitDraft.disabled = !enough;
+    needMore.hidden = enough;
+  }
+
   if (DRAFT_ENDPOINT) {
+    // 下書きを使う人は入力画面のボタン1つで結果まで進む。使わない人は下の文字リンクで進む。
+    submitDraft.hidden = false;
+    submitPlain.className = "review-back";
+    submitPlain.textContent = submitPlain.dataset.skipText;
+    form.addEventListener("change", updateButtons);
+    form.addEventListener("input", updateButtons);
     for (const id of ["review-privacy", "review-note-help"]) {
       const el = document.getElementById(id);
       if (el && el.dataset.aiText) el.textContent = el.dataset.aiText;
@@ -44,7 +68,8 @@
       if (!data || !data.ok || typeof data.draft !== "string" || !data.draft.trim()) throw new Error("draft");
       draftText.value = data.draft.trim();
       draftArea.hidden = false;
-      draftText.focus();
+      draftMake.hidden = true;
+      draftLead.hidden = true;
     } catch (error) {
       draftError.hidden = false;
     } finally {
@@ -103,22 +128,27 @@
     }
     const note = document.getElementById("review-note").value;
     summary.querySelector('[data-answer="q5"]').textContent = note || summary.dataset.empty;
-    // 材料が少ないと同じ文面が続くので、下書きは3つ以上あるときだけ出す（自由記入は1つ、「特になし」は数えない）。
-    const materials = ["q1", "q2", "q3", "q4"].reduce(
-      (count, question) => count + payload[question].filter((key) => key !== "none").length,
-      note.trim() ? 1 : 0,
-    );
+    const materials = countMaterials();
+    const wantsDraft = event.submitter === submitDraft && materials >= 3;
     lastPayload = Object.assign({}, payload, { note: note.trim().slice(0, 300) });
     draftArea.hidden = true;
     draftError.hidden = true;
     draftBlock.hidden = !(DRAFT_ENDPOINT && materials >= 3);
+    draftMake.hidden = wantsDraft;
+    draftLead.hidden = wantsDraft;
     form.hidden = true;
     result.hidden = false;
-    document.getElementById("review-result-title").focus();
+    result.focus({ preventScroll: true });
+    result.scrollIntoView();
     countOnce(payload);
+    if (wantsDraft) {
+      draftMake.hidden = false;
+      makeDraft();
+    }
   });
 
-  form.querySelector('[type="submit"]').disabled = false;
+  submitPlain.disabled = false;
+  updateButtons();
   document.getElementById("review-back").addEventListener("click", () => {
     result.hidden = true;
     form.hidden = false;

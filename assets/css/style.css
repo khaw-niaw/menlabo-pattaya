@@ -3641,6 +3641,37 @@ body:has(.review-page) {
   }
 }
 
+/* 入力画面の下書きボタンと、結果画面の並び */
+.review-page [hidden] {
+  display: none !important;
+}
+
+.review-need {
+  margin: 28px 0 0;
+  text-align: center;
+}
+
+.review-page .line-link:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.review-page .line-link:disabled::before {
+  display: none;
+}
+
+.review-page .line-link:disabled:hover {
+  color: inherit;
+}
+
+#review-result {
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+#review-result .content-page__heading {
+  margin-top: 48px;
+}
+
 .review-back {
   display: block;
   min-height: 44px;
