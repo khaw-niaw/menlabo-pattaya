@@ -3617,51 +3617,56 @@ body:has(.review-page) {
   margin-top: 20px;
 }
 
-/* このページの枠付きボタンは、飾りの線を枠の内側に収める */
-.review-page .line-link {
-  padding-right: 52px;
-  padding-left: 16px;
-}
-
-.review-page .line-link::after {
-  right: 14px;
-  width: 26px;
-}
-
-/* スマホでは飾りの線を出さず、文字を中央に置く（2026-11-30 ちえと指示） */
-@media (max-width: 767px) {
-  .review-page .line-link {
-    padding-right: 16px;
-    padding-left: 16px;
-    text-align: center;
-  }
-
-  .review-page .line-link::after {
-    display: none;
-  }
-}
-
 /* 入力画面の下書きボタンと、結果画面の並び */
 .review-page [hidden] {
   display: none !important;
 }
 
 .review-need {
-  margin: 28px 0 0;
+  margin: 24px 0 0;
+  color: var(--muted);
   text-align: center;
 }
 
-.review-page .line-link:disabled {
-  cursor: default;
-  opacity: 0.45;
+.review-page .review-need + .line-link {
+  margin-top: 12px;
 }
 
-.review-page .line-link:disabled::before {
+/* このページのボタンは塗りつぶし1種類。飾りの線と塗りが広がる動きは使わず、文字を中央に置く（2026-12-15 ちえと指摘） */
+.review-page .line-link {
+  width: min(100%, 360px);
+  margin-top: 40px;
+  padding: 8px 24px;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  transition: opacity 200ms ease;
+}
+
+.review-page .line-link::before,
+.review-page .line-link::after {
   display: none;
 }
 
+.review-page .line-link:hover,
+.review-page .line-link:focus-visible {
+  border-color: var(--ink);
+  color: var(--paper);
+  opacity: 0.8;
+}
+
+.review-page .line-link:disabled,
 .review-page .line-link:disabled:hover {
-  color: inherit;
+  border-color: var(--line);
+  background: transparent;
+  color: var(--muted);
+  cursor: default;
+  opacity: 1;
+}
+
+.review-page .line-link + .review-back {
+  margin-top: 20px;
 }
 
 #review-result {
