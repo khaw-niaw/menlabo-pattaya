@@ -208,21 +208,13 @@
             <p id="review-note-help" data-ai-text="ข้อความนี้จะถูกส่งให้ AI เฉพาะเมื่อกดปุ่มสร้างร่างข้อความ และไม่ถูกบันทึก">สิ่งที่เขียนที่นี่ไม่ถูกบันทึก แสดงให้คุณดูเท่านั้น</p>
             <textarea id="review-note" rows="3" aria-describedby="review-note-help" spellcheck="false"></textarea>
           </div>
-          <button type="submit" class="line-link" disabled>ดูสรุปคำตอบ</button>
+          <p class="review-need" id="review-need" hidden>เลือก 3 ข้อขึ้นไปเพื่อสร้างร่างข้อความ</p>
+          <button type="submit" class="line-link" id="review-submit-draft" hidden disabled>สร้างร่างข้อความ</button>
+          <button type="submit" class="line-link" id="review-submit" data-skip-text="ไปต่อโดยไม่สร้างร่างข้อความ" disabled>ดูสรุปคำตอบ</button>
         </form>
-        <section id="review-result" aria-labelledby="review-result-title" data-draft-endpoint="https://script.google.com/macros/s/AKfycbzB6A3twdPqRx5LrD1ACiFABHWgtTiSIbu__jZ4LVWefzPjgyMd6_ayp_dSG1JplKx36w/exec" hidden>
-          <header class="content-page__heading">
-            <h1 id="review-result-title" tabindex="-1">สรุปที่คุณเลือก</h1>
-          </header>
-          <dl class="review-summary" data-empty="(ไม่ได้เลือก)">
-            <div><dt>วันนี้ทานอะไรบ้าง (เลือกได้หลายข้อ)</dt><dd data-answer="q1"></dd></div>
-            <div><dt>วันนี้มากับใคร (เลือกได้หลายข้อ)</dt><dd data-answer="q2"></dd></div>
-            <div><dt>สิ่งที่ดี (เลือกได้หลายข้อ)</dt><dd data-answer="q3"></dd></div>
-            <div><dt>สิ่งที่อยากให้ปรับปรุง (เลือกได้หลายข้อ)</dt><dd data-answer="q4"></dd></div>
-            <div><dt>อยากบอกอะไรเพิ่มเติม (ไม่บังคับ)</dt><dd data-answer="q5"></dd></div>
-          </dl>
+        <section id="review-result" tabindex="-1" aria-labelledby="review-result-title" data-draft-endpoint="https://script.google.com/macros/s/AKfycbzB6A3twdPqRx5LrD1ACiFABHWgtTiSIbu__jZ4LVWefzPjgyMd6_ayp_dSG1JplKx36w/exec" hidden>
           <div class="review-draft" id="review-draft-block" hidden data-making="กำลังสร้าง…" data-copied="คัดลอกแล้ว">
-            <p>สร้างร่างรีวิวจากสิ่งที่คุณเลือกได้ จะใช้หรือไม่ใช้ก็ได้</p>
+            <p id="review-draft-lead">สร้างร่างรีวิวจากสิ่งที่คุณเลือกได้ จะใช้หรือไม่ใช้ก็ได้</p>
             <button type="button" class="line-link" id="review-draft-make">สร้างร่างข้อความ</button>
             <p id="review-draft-error" role="status" hidden>สร้างร่างข้อความไม่สำเร็จ คุณเขียนด้วยคำพูดของคุณเองได้เลย</p>
             <div class="review-comment" id="review-draft-area" hidden>
@@ -236,6 +228,16 @@
           <p>ขอบคุณค่ะ หากสะดวกสามารถเขียนรีวิวบน Google ได้ จะเขียนหรือไม่ก็ได้ และเขียนด้วยคำพูดของคุณเอง</p>
           <p>ร้านไม่มีของสมนาคุณหรือส่วนลดสำหรับการรีวิว</p>
           <a class="line-link" id="review-google" href="https://g.page/r/CbD-IB67hHZLEBM/review" target="_blank" rel="noopener">เขียนรีวิวบน Google</a>
+          <header class="content-page__heading">
+            <h1 id="review-result-title" tabindex="-1">สรุปที่คุณเลือก</h1>
+          </header>
+          <dl class="review-summary" data-empty="(ไม่ได้เลือก)">
+            <div><dt>วันนี้ทานอะไรบ้าง (เลือกได้หลายข้อ)</dt><dd data-answer="q1"></dd></div>
+            <div><dt>วันนี้มากับใคร (เลือกได้หลายข้อ)</dt><dd data-answer="q2"></dd></div>
+            <div><dt>สิ่งที่ดี (เลือกได้หลายข้อ)</dt><dd data-answer="q3"></dd></div>
+            <div><dt>สิ่งที่อยากให้ปรับปรุง (เลือกได้หลายข้อ)</dt><dd data-answer="q4"></dd></div>
+            <div><dt>อยากบอกอะไรเพิ่มเติม (ไม่บังคับ)</dt><dd data-answer="q5"></dd></div>
+          </dl>
           <button class="review-back" id="review-back" type="button">แก้ไขคำตอบ</button>
         </section>
       </div>
