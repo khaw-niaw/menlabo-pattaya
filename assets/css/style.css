@@ -3847,3 +3847,10 @@ body:has(.review-page) {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* 2026-12-15 アクセス：車の方の駐車場写真（受付テント→場内の2枚） */
+.access-route__parking { padding-top: 40px; }
+.access-route__parking img { width: 100%; aspect-ratio: 16 / 9; }
+@media (min-width: 992px) {
+  .access-steps.access-steps--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
