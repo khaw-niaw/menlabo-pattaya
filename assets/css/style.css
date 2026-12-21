@@ -3854,3 +3854,19 @@ body:has(.review-page) {
 @media (min-width: 992px) {
   .access-steps.access-steps--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* 2026-12-21 サイト分析スレッドの依頼：スマホのメニュー系4ページは、最初の画面の写真を低くして、カテゴリの目次と料理が最初から見えるようにする（タイ語・英語メニューの滞在が1〜9秒だったため） */
+@media (max-width: 575px) {
+  .menu-hero {
+    min-height: 360px;
+  }
+
+  .menu-hero__content {
+    padding-top: 96px;
+    padding-bottom: 124px;
+  }
+
+  .menu-hero__content p {
+    margin-top: 10px;
+  }
+}
