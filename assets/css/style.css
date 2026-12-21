@@ -3880,10 +3880,10 @@ body:has(.review-page) {
 
 .quick-links {
   display: grid;
-  grid-template-columns: repeat(auto-fill, var(--action-btn-w));
+  grid-template-columns: repeat(2, var(--action-btn-w));
   gap: 10px;
-  width: 100%;
-  max-width: 680px;
+  width: max-content;
+  max-width: 100%;
   margin-top: 28px;
 }
 
@@ -3903,6 +3903,7 @@ body:has(.review-page) {
   line-height: 1.3;
   letter-spacing: 0.04em;
   text-align: center;
+  text-shadow: none;
   text-decoration: none;
   transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease;
 }
@@ -3935,4 +3936,16 @@ body:has(.review-page) {
   align-self: end;
   margin: 0 var(--gutter) 96px;
   width: auto;
+}
+
+@media (min-width: 720px) {
+  .quick-links {
+    grid-template-columns: repeat(4, var(--action-btn-w));
+  }
+}
+
+/* デリバリーは「デリバリー」の文字を1行に置き、ボタン2つを同じ大きさで並べる */
+.delivery-bar__label {
+  flex: 0 0 100%;
+  margin-right: 0;
 }
