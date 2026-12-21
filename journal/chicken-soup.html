@@ -1,0 +1,229 @@
+<!-- build.pyで生成。直接編集しない。部品は src/ を直す。 -->
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+
+  <!-- Google tag (gtag.js)：本番ドメインでだけ読み込む（手元の確認やVercelのプレビューで本番の解析を汚さないため。2026-11-11 Claude） -->
+  <script id="google-tag" data-ga4-id="G-L9W79GXPE1" data-production-host="www.menlabo-pattaya.com">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var tag = document.getElementById("google-tag");
+      var id = tag.dataset.ga4Id;
+      if (!id || location.hostname !== tag.dataset.productionHost) return;
+      // 2026-11-17 ちえと承認（GA4点検）：手元の確認画面や確認用URLから本番へ移ったタブは、そのタブの間ずっと計測しない
+      try {
+        var from = document.referrer ? new URL(document.referrer).hostname : "";
+        if (/^(localhost|127\.0\.0\.1)$|\.local$|\.vercel\.app$/.test(from)) sessionStorage.setItem("menlabo_internal", "1");
+        if (sessionStorage.getItem("menlabo_internal") === "1") return;
+      } catch (error) {}
+      // 2026-12-04 サイト分析スレッドの依頼：① 言語の自動振り分けの前に保存した元の参照元を、移動後のページで渡す（使ったら消す。無ければ何もしない）
+      // ② ?internal=1 で一度開いた端末は traffic_type=internal を付けて送る（送らないのではなく印を付け、GA4のフィルタで除外する）
+      var config = {};
+      try {
+        var originalReferrer = sessionStorage.getItem("menlabo_orig_ref");
+        if (originalReferrer) {
+          config.page_referrer = originalReferrer;
+          sessionStorage.removeItem("menlabo_orig_ref");
+        }
+      } catch (error) {}
+      try {
+        if (new URLSearchParams(location.search).get("internal") === "1") localStorage.setItem("menlabo_internal_device", "1");
+        if (localStorage.getItem("menlabo_internal_device") === "1") config.traffic_type = "internal";
+      } catch (error) {}
+      gtag("js", new Date());
+      gtag("config", id, config);
+      // 2026-11-18 ちえと承認（表示速度）：タグ本体は、最初の画面を出し終えてから読み込む。
+      // 読み込み完了の3秒後か、最初の操作（タップ・スクロール・キー）か、ページを離れるときの早いほう。それまでのイベントは dataLayer にたまり、読み込み後に送られる
+      var started = false;
+      var start = function () {
+        if (started) return;
+        started = true;
+        var loader = document.createElement("script");
+        loader.async = true;
+        loader.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+        document.head.appendChild(loader);
+      };
+      ["pointerdown", "touchstart", "keydown", "scroll"].forEach(function (name) {
+        window.addEventListener(name, start, { once: true, passive: true });
+      });
+      window.addEventListener("load", function () { setTimeout(start, 3000); });
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") start(); });
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="鶏白湯と鶏清湯（淡麗）の違いを、パタヤのラーメン店MENLABOの二杯を例に説明します。鶏ガラと手羽元を6時間炊く鶏白湯、毎朝仕込む淡麗。">
+  <meta name="theme-color" content="#171817">
+  <title>鶏白湯と鶏清湯の違い｜淡麗と鶏白湯を例に｜MENLABO酒場</title>
+  <link rel="canonical" href="https://www.menlabo-pattaya.com/journal/chicken-soup">
+  <meta property="og:title" content="鶏白湯と鶏清湯の違い｜淡麗と鶏白湯を例に｜MENLABO酒場">
+  <meta property="og:description" content="鶏白湯と鶏清湯（淡麗）の違いを、パタヤのラーメン店MENLABOの二杯を例に説明します。鶏ガラと手羽元を6時間炊く鶏白湯、毎朝仕込む淡麗。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.menlabo-pattaya.com/journal/chicken-soup">
+  <meta property="og:image" content="https://www.menlabo-pattaya.com/assets/images/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="鶏白湯と鶏清湯の違い｜淡麗と鶏白湯を例に｜MENLABO酒場">
+  <meta name="twitter:description" content="鶏白湯と鶏清湯（淡麗）の違いを、パタヤのラーメン店MENLABOの二杯を例に説明します。鶏ガラと手羽元を6時間炊く鶏白湯、毎朝仕込む淡麗。">
+  <meta name="twitter:image" content="https://www.menlabo-pattaya.com/assets/images/ogp.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 2026-11-17 表示速度の改善：文字（Googleフォント）の読み込みで表示を止めない -->
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+  <link rel="alternate" hreflang="ja" href="https://www.menlabo-pattaya.com/journal/chicken-soup">
+  <link rel="alternate" hreflang="x-default" href="https://www.menlabo-pattaya.com/journal/chicken-soup">
+
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-key="skip-main">本文へ移動</a>
+
+  <header class="site-header site-header--paper" aria-label="サイト案内">
+    <a class="site-logo site-logo--named" href="/" aria-label="大阪居酒屋 MENLABO酒場 トップ">
+      <img src="../assets/images/menlabo-logo-mark-kana-red.svg" alt="MENLABO酒場" width="82" height="82"><span class="site-logo__name">MENLABO酒場</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主要メニュー">
+      <a href="/about" data-key="nav-about">MENLABOについて</a>
+      <a href="/menu" data-key="nav-menu">メニュー</a>
+      <a href="/recommended" data-key="nav-recommended">おすすめ</a>
+      <a href="/access" data-key="nav-access">アクセス</a>
+      <a href="/news" data-key="nav-news">お知らせ</a>
+    </nav>
+
+    <div class="desktop-actions">
+      <a href="tel:+66961479518" data-action="phone" data-key="action-phone">電話</a>
+      <a href="https://lin.ee/7GQmsKU" data-action="line" data-key="action-line">LINE</a>
+      <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" target="_blank" rel="noopener noreferrer" data-key="action-map">地図</a>
+    </div>
+
+    <nav class="header-language-links" aria-label="言語切替">
+      <a href="/journal/chicken-soup" lang="ja" data-lang="ja" aria-current="page" aria-label="日本語" data-key="lang-ja">JP</a>
+      <a href="/th" lang="th" data-lang="th" aria-label="ไทย" data-key="lang-th">TH</a>
+      <a href="/en" lang="en" data-lang="en" aria-label="English" data-key="lang-en">EN</a>
+      <a href="/zh" lang="zh-Hans" data-lang="zh" aria-label="简体中文" data-key="lang-zh">简</a>
+    </nav>
+
+    <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false" data-open-label="メニュー" data-close-label="閉じる">
+      <span class="menu-button__label" data-key="menu-open">メニュー</span>
+      <span class="menu-button__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="スマートフォン用メニュー">
+      <a href="/about" data-key="nav-about">MENLABOについて</a>
+      <a href="/menu" data-key="nav-menu">メニュー</a>
+      <a href="/recommended" data-key="nav-recommended">おすすめ</a>
+      <a href="/access" data-key="nav-access">アクセス</a>
+      <a href="/news" data-key="nav-news">お知らせ</a>
+    </nav>
+    <div class="mobile-menu__actions">
+      <a href="tel:+66961479518" data-action="phone" data-key="action-phone">電話</a>
+      <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" target="_blank" rel="noopener noreferrer" data-key="action-map">地図</a>
+    </div>
+    <nav class="header-language-links header-language-links--mobile" aria-label="言語切替">
+      <a href="/journal/chicken-soup" lang="ja" data-lang="ja" aria-current="page" aria-label="日本語" data-key="lang-ja">JP</a>
+      <a href="/th" lang="th" data-lang="th" aria-label="ไทย" data-key="lang-th">TH</a>
+      <a href="/en" lang="en" data-lang="en" aria-label="English" data-key="lang-en">EN</a>
+      <a href="/zh" lang="zh-Hans" data-lang="zh" aria-label="简体中文" data-key="lang-zh">简</a>
+    </nav>
+  </div>
+
+
+  <main id="main" class="content-page article-page article-page--soup">
+    <article class="content-page__section paper-section" aria-labelledby="page-title">
+      <div class="content-page__inner content-page__inner--narrow">
+        <header class="content-page__heading reveal">
+          <h1 id="page-title">鶏白湯と鶏清湯の違い</h1>
+          <p>パタヤ・ソイブアカオのMENLABOでは、どちらも毎日出しています。自分たちの二杯を例に、違いを説明します。</p>
+        </header>
+        <nav class="quick-links quick-links--paper">
+      <a href="/menu" data-quick="menu">メニュー</a>
+      <a href="/access" data-quick="access">アクセス</a>
+      <a href="/access#store-info" data-quick="hours">営業時間</a>
+      <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" data-quick="map" target="_blank" rel="noopener noreferrer">地図</a>
+    </nav>
+
+        <div class="article-body reveal">
+          <h2>見た目の違い：白く濁るか澄むか</h2>
+          <p>鶏のスープのうち、白く濁ったものを「白湯（パイタン）」、澄んだものを「清湯（チンタン）」と呼びます（<a href="https://www.ajinomoto.co.jp/chukadashi/trptn/" target="_blank" rel="noopener noreferrer">味の素「中華だし」</a>）。MENLABOでは、清湯のほうを「淡麗」と呼んでいます。</p>
+
+          <h2>味の違い：すっきりか濃厚か</h2>
+          <figure class="article-figure">
+            <img src="../assets/images/tanrei-tori-shoyu-soba-regular.webp" alt="澄んだ鶏だしの淡麗鶏醤油そば" width="1000" height="1000" loading="lazy">
+          </figure>
+          <p><strong>淡麗（鶏清湯）</strong>は、鶏ガラから毎朝店で仕込む、澄んだ鶏だしです。すっきりした後味で、鶏の旨みがいちばんよく分かります。塩の「淡麗鶏塩そば」は、MENLABOが2024年3月に最初に出した一杯です。</p>
+          <figure class="article-figure">
+            <img src="../assets/images/recommended-paitan-shio.jpg" alt="濃厚な鶏白湯塩そば" width="1600" height="1067" loading="lazy">
+          </figure>
+          <p><strong>鶏白湯</strong>は、淡麗とは別に、鶏ガラと手羽元を6時間炊いた濃厚なスープです。とろりと濃く、こってりが欲しい日に向いています。</p>
+
+          <h2>塩と醤油 どちらにも二つずつ</h2>
+          <p>淡麗鶏塩、淡麗鶏醤油、鶏白湯塩、鶏白湯醤油の4杯です。同じスープに塩の味と醤油の味があるので、鶏の旨みをそのまま味わいたい日は塩、醤油のコクが欲しい日は醤油、という選び方ができます。</p>
+
+          <h2>麺は同じ</h2>
+          <p>どちらにも、札幌の製麺会社がタイでつくる細麺を合わせています。</p>
+
+          <h2>迷ったら</h2>
+          <ul>
+            <li>飲んだあとの締め、鶏の味をそのまま知りたい → 淡麗（塩か醤油）</li>
+            <li>今日はしっかり食べたい → 鶏白湯</li>
+          </ul>
+          <p>鶏白湯は冷めると固まってしまうため、デリバリーはせず、お店でだけお出ししています。</p>
+        </div>
+        <nav class="article-end reveal" aria-label="続きはこちら">
+          <p class="article-end__lead">お店のことは、こちらから。</p>
+          <div class="article-end__links">
+            <a href="/menu">メニューと値段</a>
+            <a href="/access">場所と営業時間</a>
+            <a href="/journal">読み物の一覧</a>
+          </div>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+
+  <footer class="site-footer">
+
+    <nav class="social-links" aria-label="SNS">
+      <a href="https://www.instagram.com/menlabo.pattaya/" data-action="instagram" target="_blank" rel="noopener noreferrer" data-key="social-instagram">Instagram</a>
+      <a href="https://www.facebook.com/menlabo.pattaya" data-action="facebook" target="_blank" rel="noopener noreferrer" data-key="social-facebook">Facebook</a>
+      <a href="https://x.com/menlabo_sakaba" data-action="x" target="_blank" rel="noopener noreferrer" data-key="social-x">X</a>
+    </nav>
+
+    <nav class="language-links" aria-label="言語切替">
+      <a href="/journal/chicken-soup" lang="ja" data-lang="ja" aria-current="page" aria-label="日本語" data-key="lang-ja">日本語</a>
+      <a href="/th" lang="th" data-lang="th" aria-label="ไทย" data-key="lang-th">ไทย</a>
+      <a href="/en" lang="en" data-lang="en" aria-label="English" data-key="lang-en">English</a>
+      <a href="/zh" lang="zh-Hans" data-lang="zh" aria-label="简体中文" data-key="lang-zh">简体中文</a>
+    </nav>
+
+    <nav class="legal-links" aria-label="運営情報">
+      <a href="/access" data-key="nav-access">アクセス</a>
+      <a href="/journal">読み物</a>
+      <a href="/company" data-key="link-company">運営会社</a>
+      <a href="/privacy" data-key="link-privacy">プライバシーポリシー</a>
+    </nav>
+
+    <p class="copyright" data-key="copyright">© MENLABO酒場</p>
+  </footer>
+
+
+  <nav class="mobile-actions" aria-label="連絡先">
+    <a href="tel:+66961479518" data-action="phone" data-key="action-phone">電話</a>
+    <a href="https://lin.ee/7GQmsKU" data-action="line" data-key="action-line">LINE</a>
+    <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" target="_blank" rel="noopener noreferrer" data-key="action-map">地図</a>
+  </nav>
+
+</body>
+</html>
