@@ -1,0 +1,231 @@
+<!-- build.pyで生成。直接編集しない。部品は src/ を直す。 -->
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+
+  <!-- Google tag (gtag.js)：本番ドメインでだけ読み込む（手元の確認やVercelのプレビューで本番の解析を汚さないため。2026-11-11 Claude） -->
+  <script id="google-tag" data-ga4-id="G-L9W79GXPE1" data-production-host="www.menlabo-pattaya.com">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var tag = document.getElementById("google-tag");
+      var id = tag.dataset.ga4Id;
+      if (!id || location.hostname !== tag.dataset.productionHost) return;
+      // 2026-11-17 ちえと承認（GA4点検）：手元の確認画面や確認用URLから本番へ移ったタブは、そのタブの間ずっと計測しない
+      try {
+        var from = document.referrer ? new URL(document.referrer).hostname : "";
+        if (/^(localhost|127\.0\.0\.1)$|\.local$|\.vercel\.app$/.test(from)) sessionStorage.setItem("menlabo_internal", "1");
+        if (sessionStorage.getItem("menlabo_internal") === "1") return;
+      } catch (error) {}
+      // 2026-12-04 サイト分析スレッドの依頼：① 言語の自動振り分けの前に保存した元の参照元を、移動後のページで渡す（使ったら消す。無ければ何もしない）
+      // ② ?internal=1 で一度開いた端末は traffic_type=internal を付けて送る（送らないのではなく印を付け、GA4のフィルタで除外する）
+      var config = {};
+      try {
+        var originalReferrer = sessionStorage.getItem("menlabo_orig_ref");
+        if (originalReferrer) {
+          config.page_referrer = originalReferrer;
+          sessionStorage.removeItem("menlabo_orig_ref");
+        }
+      } catch (error) {}
+      try {
+        if (new URLSearchParams(location.search).get("internal") === "1") localStorage.setItem("menlabo_internal_device", "1");
+        if (localStorage.getItem("menlabo_internal_device") === "1") config.traffic_type = "internal";
+      } catch (error) {}
+      gtag("js", new Date());
+      gtag("config", id, config);
+      // 2026-11-18 ちえと承認（表示速度）：タグ本体は、最初の画面を出し終えてから読み込む。
+      // 読み込み完了の3秒後か、最初の操作（タップ・スクロール・キー）か、ページを離れるときの早いほう。それまでのイベントは dataLayer にたまり、読み込み後に送られる
+      var started = false;
+      var start = function () {
+        if (started) return;
+        started = true;
+        var loader = document.createElement("script");
+        loader.async = true;
+        loader.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+        document.head.appendChild(loader);
+      };
+      ["pointerdown", "touchstart", "keydown", "scroll"].forEach(function (name) {
+        window.addEventListener(name, start, { once: true, passive: true });
+      });
+      window.addEventListener("load", function () { setTimeout(start, 3000); });
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") start(); });
+      // 2026-12-21 ちえと承認（サイト分析スレッド・案C）：Google広告・サイトリンクからの訪問（URLにgclid・gbraid・wbraid）は、すぐ離れても数えられるよう、HTML解析直後に非同期で読み込む。それ以外は上の遅延読み込みのまま
+      if (/[?&](gclid|gbraid|wbraid)=/.test(location.search)) start();
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ประวัติราเมนญี่ปุ่นตามปีศักราช ตั้งแต่ร้านไรไรเคนที่อาซากุสะปี 1910 ถึงคัพนู้ดเดิ้ล และตำแหน่งของทันเรกับไพตันของ MENLABO พัทยา">
+  <meta name="theme-color" content="#171817">
+  <title>ประวัติราเมนญี่ปุ่นฉบับสั้น 100 ปี | Menlabo Sakaba</title>
+  <link rel="canonical" href="https://www.menlabo-pattaya.com/th/journal/ramen-history">
+  <meta property="og:title" content="ประวัติราเมนญี่ปุ่นฉบับสั้น 100 ปี | Menlabo Sakaba">
+  <meta property="og:description" content="ประวัติราเมนญี่ปุ่นตามปีศักราช ตั้งแต่ร้านไรไรเคนที่อาซากุสะปี 1910 ถึงคัพนู้ดเดิ้ล และตำแหน่งของทันเรกับไพตันของ MENLABO พัทยา">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.menlabo-pattaya.com/th/journal/ramen-history">
+  <meta property="og:image" content="https://www.menlabo-pattaya.com/assets/images/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ประวัติราเมนญี่ปุ่นฉบับสั้น 100 ปี | Menlabo Sakaba">
+  <meta name="twitter:description" content="ประวัติราเมนญี่ปุ่นตามปีศักราช ตั้งแต่ร้านไรไรเคนที่อาซากุสะปี 1910 ถึงคัพนู้ดเดิ้ล และตำแหน่งของทันเรกับไพตันของ MENLABO พัทยา">
+  <meta name="twitter:image" content="https://www.menlabo-pattaya.com/assets/images/ogp.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 2026-11-17 表示速度の改善：文字（Googleフォント）の読み込みで表示を止めない -->
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/main.js" defer></script>
+  <link rel="alternate" hreflang="ja" href="https://www.menlabo-pattaya.com/journal/ramen-history">
+  <link rel="alternate" hreflang="th" href="https://www.menlabo-pattaya.com/th/journal/ramen-history">
+  <link rel="alternate" hreflang="en" href="https://www.menlabo-pattaya.com/en/journal/ramen-history">
+  <link rel="alternate" hreflang="x-default" href="https://www.menlabo-pattaya.com/journal/ramen-history">
+
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-key="skip-main">ไปยังเนื้อหา</a>
+
+  <header class="site-header site-header--paper" aria-label="เมนูเว็บไซต์">
+    <a class="site-logo site-logo--named" href="/th" aria-label="หน้าแรก Menlabo Sakaba">
+      <img src="../../assets/images/menlabo-logo-mark-kana-red.svg" alt="Menlabo Sakaba" width="82" height="82"><span class="site-logo__name">Menlabo Sakaba</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="เมนูหลัก">
+      <a href="/th/about" data-key="nav-about">เกี่ยวกับ Menlabo</a>
+      <a href="/th/menu" data-key="nav-menu">เมนู</a>
+      <a href="/th/recommended" data-key="nav-recommended">เมนูแนะนำ</a>
+      <a href="/th/access" data-key="nav-access">การเดินทาง</a>
+      <a href="/th/news" data-key="nav-news">ข่าวสาร</a>
+    </nav>
+
+    <div class="desktop-actions">
+      <a href="tel:+66961479518" data-action="phone" data-key="action-phone">โทร</a>
+      <a href="https://lin.ee/7GQmsKU" data-action="line" data-key="action-line">LINE</a>
+      <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" target="_blank" rel="noopener noreferrer" data-key="action-map">แผนที่</a>
+    </div>
+
+    <nav class="header-language-links" aria-label="เลือกภาษา">
+      <a href="/journal/ramen-history" lang="ja" data-lang="ja" aria-label="日本語" data-key="lang-ja">JP</a>
+      <a href="/th/journal/ramen-history" lang="th" data-lang="th" aria-current="page" aria-label="ไทย" data-key="lang-th">TH</a>
+      <a href="/en/journal/ramen-history" lang="en" data-lang="en" aria-label="English" data-key="lang-en">EN</a>
+      <a href="/zh" lang="zh-Hans" data-lang="zh" aria-label="简体中文" data-key="lang-zh">简</a>
+    </nav>
+
+    <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false" data-open-label="เมนู" data-close-label="ปิด">
+      <span class="menu-button__label" data-key="menu-open">เมนู</span>
+      <span class="menu-button__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="เมนูสำหรับมือถือ">
+      <a href="/th/about" data-key="nav-about">เกี่ยวกับ Menlabo</a>
+      <a href="/th/menu" data-key="nav-menu">เมนู</a>
+      <a href="/th/recommended" data-key="nav-recommended">เมนูแนะนำ</a>
+      <a href="/th/access" data-key="nav-access">การเดินทาง</a>
+      <a href="/th/news" data-key="nav-news">ข่าวสาร</a>
+    </nav>
+    <div class="mobile-menu__actions">
+      <a href="tel:+66961479518" data-action="phone" data-key="action-phone">โทร</a>
+      <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" target="_blank" rel="noopener noreferrer" data-key="action-map">แผนที่</a>
+    </div>
+    <nav class="header-language-links header-language-links--mobile" aria-label="เลือกภาษา">
+      <a href="/journal/ramen-history" lang="ja" data-lang="ja" aria-label="日本語" data-key="lang-ja">JP</a>
+      <a href="/th/journal/ramen-history" lang="th" data-lang="th" aria-current="page" aria-label="ไทย" data-key="lang-th">TH</a>
+      <a href="/en/journal/ramen-history" lang="en" data-lang="en" aria-label="English" data-key="lang-en">EN</a>
+      <a href="/zh" lang="zh-Hans" data-lang="zh" aria-label="简体中文" data-key="lang-zh">简</a>
+    </nav>
+  </div>
+
+
+  <main id="main" class="content-page article-page article-page--history">
+    <article class="content-page__section paper-section" aria-labelledby="page-title">
+      <div class="content-page__inner content-page__inner--narrow">
+        <header class="content-page__heading reveal">
+          <h1 id="page-title">ประวัติราเมนญี่ปุ่นฉบับสั้น 100 ปี</h1>
+          <p>ย้อนดูประวัติราเมนญี่ปุ่นตามปีศักราชในช่วงร้อยปี พร้อมแนะนำว่าราเมนสองชามของ MENLABO อยู่ตรงไหนของเรื่องราวนี้</p>
+        </header>
+        <nav class="quick-links quick-links--paper">
+      <a href="/th/menu" data-quick="menu">เมนู</a>
+      <a href="/th/access" data-quick="access">การเดินทาง</a>
+      <a href="/th/access#store-info" data-quick="hours">เวลาเปิด</a>
+      <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" data-quick="map" target="_blank" rel="noopener noreferrer">แผนที่</a>
+    </nav>
+
+        <div class="article-body reveal">
+          <h2>จุดเริ่มต้น ปี 1910 ร้านไรไรเคนที่อาซากุสะ</h2>
+          <p>ในปี 1910 คุณคัน’อิจิ โอซากิ เปิดร้านไรไรเคน (來々軒) ที่อาซากุสะ เป็นร้านอาหารกวางตุ้ง และพิพิธภัณฑ์ราเมนชินโยโกฮามาระบุว่าที่นี่เป็นจุดเริ่มของกระแสราเมนครั้งใหญ่ครั้งแรกของญี่ปุ่น (<a href="https://www.raumen.co.jp/rapedia/study_history/" target="_blank" rel="noopener noreferrer">พิพิธภัณฑ์ราเมนชินโยโกฮามา</a> เว็บไซต์ภาษาญี่ปุ่น) นอกจากนี้ยังมีบทความที่ถือว่าร้านนี้เป็นจุดที่ทำให้ราเมนหยั่งรากในโตเกียว (<a href="https://toyokeizai.net/articles/-/696904?display=b" target="_blank" rel="noopener noreferrer">โทโยเคไซออนไลน์</a> เว็บไซต์ภาษาญี่ปุ่น)</p>
+
+          <h2>เข้าสู่ครัวเรือน ปี 1958 ไก่ราเมน</h2>
+          <p>เดือนสิงหาคม 1958 บริษัทนิสชินฟู้ดส์วางจำหน่าย “ไก่ราเมน” บะหมี่กึ่งสำเร็จรูปแห่งแรกของโลก (<a href="https://www.gov-online.go.jp/hlj/ja/november_2024/november_2024-05.html" target="_blank" rel="noopener noreferrer">เว็บไซต์ประชาสัมพันธ์ของรัฐบาลญี่ปุ่น</a> ภาษาญี่ปุ่น) ตารางประวัติศาสตร์ของพิพิธภัณฑ์ราเมนเขียนไว้ว่า สิ่งที่เคยเรียกว่า “ชินะโซบะ” หรือ “ชูกะโซบะ” เริ่มถูกเรียกว่า “ราเมน” และแพร่หลายไปทั่วประเทศ</p>
+
+          <h2>สู่โลก ปี 1971 คัพนู้ดเดิ้ล</h2>
+          <p>ปี 1971 นิสชินฟู้ดส์วางจำหน่าย “คัพนู้ดเดิ้ล” รูปแบบที่แค่เทน้ำร้อนก็ทานได้นี้เป็นที่รู้จักอย่างกว้างขวางในต่างประเทศด้วย</p>
+
+          <h2>หลังจากนั้นราเมนก็หลากหลายขึ้น</h2>
+          <p>ตารางประวัติศาสตร์ของพิพิธภัณฑ์ราเมนบันทึกปีที่ราเมนแต่ละสไตล์เป็นกระแส ซึ่งมีสไตล์ของราเมนสองชามของ MENLABO อยู่ด้วย</p>
+          <ul>
+            <li>ปี 2005: ราเมนไก่ไพตันเป็นกระแส (จากตารางประวัติศาสตร์ของพิพิธภัณฑ์ราเมน)</li>
+            <li>ปี 2010: ราเมนสไตล์ทันเร (ซุปใส) เป็นกระแส (จากแหล่งเดียวกัน)</li>
+          </ul>
+
+          <h2>ราเมนสองชามของ MENLABO</h2>
+          <figure class="article-figure">
+            <img src="../../assets/images/tanrei-tori-shoyu-soba-regular.webp" alt="ราเมนน้ำซุปไก่ใสแบบทันเร รสโชยุ" width="1000" height="1000" loading="lazy">
+          </figure>
+          <p><strong>ทันเร</strong> คือน้ำซุปไก่ใสที่เราเคี่ยวจากโครงไก่ในร้านทุกเช้า MENLABO เริ่มต้นจากราเมนชามนี้ (มีนาคม 2024)</p>
+          <p><strong>ไพตัน</strong> คือน้ำซุปไก่เข้มข้นที่เคี่ยวโครงไก่และปีกบนนาน 6 ชั่วโมง</p>
+          <p>ราเมนสองสายที่แพร่หลายในญี่ปุ่นมาตลอดร้อยปี ทานได้ทั้งสองแบบที่ซอยบัวขาว พัทยา ความต่างของสองชามสรุปไว้ใน <a href="/th/journal/chicken-soup">“ความต่างของซุปไก่ไพตันกับซุปไก่ใส”</a></p>
+        </div>
+        <nav class="article-end reveal" aria-label="อ่านต่อและข้อมูลร้าน">
+          <p class="article-end__lead">ข้อมูลของร้านดูได้ที่นี่</p>
+          <div class="article-end__links">
+            <a href="/th/menu">เมนูและราคา</a>
+            <a href="/th/access">แผนที่และเวลาเปิด</a>
+            <a href="/th/journal">บทความทั้งหมด</a>
+          </div>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+
+  <footer class="site-footer">
+
+    <nav class="social-links" aria-label="โซเชียลมีเดีย">
+      <a href="https://www.instagram.com/menlabo.pattaya/" data-action="instagram" target="_blank" rel="noopener noreferrer" data-key="social-instagram">Instagram</a>
+      <a href="https://www.facebook.com/menlabo.pattaya" data-action="facebook" target="_blank" rel="noopener noreferrer" data-key="social-facebook">Facebook</a>
+      <a href="https://x.com/menlabo_sakaba" data-action="x" target="_blank" rel="noopener noreferrer" data-key="social-x">X</a>
+    </nav>
+
+    <nav class="language-links" aria-label="เลือกภาษา">
+      <a href="/journal/ramen-history" lang="ja" data-lang="ja" aria-label="日本語" data-key="lang-ja">日本語</a>
+      <a href="/th/journal/ramen-history" lang="th" data-lang="th" aria-current="page" aria-label="ไทย" data-key="lang-th">ไทย</a>
+      <a href="/en/journal/ramen-history" lang="en" data-lang="en" aria-label="English" data-key="lang-en">English</a>
+      <a href="/zh" lang="zh-Hans" data-lang="zh" aria-label="简体中文" data-key="lang-zh">简体中文</a>
+    </nav>
+
+    <nav class="legal-links" aria-label="ข้อมูลผู้ดำเนินการ">
+      <a href="/th/access" data-key="nav-access">การเดินทาง</a>
+      <a href="/th/journal">บทความ</a>
+      <a href="/th/company" data-key="link-company">ข้อมูลบริษัท</a>
+      <a href="/th/privacy" data-key="link-privacy">นโยบายความเป็นส่วนตัว</a>
+    </nav>
+
+    <p class="copyright" data-key="copyright">© Menlabo Sakaba</p>
+  </footer>
+
+
+  <nav class="mobile-actions" aria-label="ติดต่อ">
+    <a href="tel:+66961479518" data-action="phone" data-key="action-phone">โทร</a>
+    <a href="https://lin.ee/7GQmsKU" data-action="line" data-key="action-line">LINE</a>
+    <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" target="_blank" rel="noopener noreferrer" data-key="action-map">แผนที่</a>
+  </nav>
+
+</body>
+</html>

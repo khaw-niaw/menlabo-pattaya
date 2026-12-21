@@ -1,0 +1,233 @@
+<!-- build.pyで生成。直接編集しない。部品は src/ を直す。 -->
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+
+  <!-- Google tag (gtag.js)：本番ドメインでだけ読み込む（手元の確認やVercelのプレビューで本番の解析を汚さないため。2026-11-11 Claude） -->
+  <script id="google-tag" data-ga4-id="G-L9W79GXPE1" data-production-host="www.menlabo-pattaya.com">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var tag = document.getElementById("google-tag");
+      var id = tag.dataset.ga4Id;
+      if (!id || location.hostname !== tag.dataset.productionHost) return;
+      // 2026-11-17 ちえと承認（GA4点検）：手元の確認画面や確認用URLから本番へ移ったタブは、そのタブの間ずっと計測しない
+      try {
+        var from = document.referrer ? new URL(document.referrer).hostname : "";
+        if (/^(localhost|127\.0\.0\.1)$|\.local$|\.vercel\.app$/.test(from)) sessionStorage.setItem("menlabo_internal", "1");
+        if (sessionStorage.getItem("menlabo_internal") === "1") return;
+      } catch (error) {}
+      // 2026-12-04 サイト分析スレッドの依頼：① 言語の自動振り分けの前に保存した元の参照元を、移動後のページで渡す（使ったら消す。無ければ何もしない）
+      // ② ?internal=1 で一度開いた端末は traffic_type=internal を付けて送る（送らないのではなく印を付け、GA4のフィルタで除外する）
+      var config = {};
+      try {
+        var originalReferrer = sessionStorage.getItem("menlabo_orig_ref");
+        if (originalReferrer) {
+          config.page_referrer = originalReferrer;
+          sessionStorage.removeItem("menlabo_orig_ref");
+        }
+      } catch (error) {}
+      try {
+        if (new URLSearchParams(location.search).get("internal") === "1") localStorage.setItem("menlabo_internal_device", "1");
+        if (localStorage.getItem("menlabo_internal_device") === "1") config.traffic_type = "internal";
+      } catch (error) {}
+      gtag("js", new Date());
+      gtag("config", id, config);
+      // 2026-11-18 ちえと承認（表示速度）：タグ本体は、最初の画面を出し終えてから読み込む。
+      // 読み込み完了の3秒後か、最初の操作（タップ・スクロール・キー）か、ページを離れるときの早いほう。それまでのイベントは dataLayer にたまり、読み込み後に送られる
+      var started = false;
+      var start = function () {
+        if (started) return;
+        started = true;
+        var loader = document.createElement("script");
+        loader.async = true;
+        loader.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+        document.head.appendChild(loader);
+      };
+      ["pointerdown", "touchstart", "keydown", "scroll"].forEach(function (name) {
+        window.addEventListener(name, start, { once: true, passive: true });
+      });
+      window.addEventListener("load", function () { setTimeout(start, 3000); });
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") start(); });
+      // 2026-12-21 ちえと承認（サイト分析スレッド・案C）：Google広告・サイトリンクからの訪問（URLにgclid・gbraid・wbraid）は、すぐ離れても数えられるよう、HTML解析直後に非同期で読み込む。それ以外は上の遅延読み込みのまま
+      if (/[?&](gclid|gbraid|wbraid)=/.test(location.search)) start();
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ความต่างของน้ำซุปไก่ไพตันกับซุปไก่ใส (ทันเร) อธิบายจากราเมนสองชามของ MENLABO พัทยา ไพตันเคี่ยวโครงไก่และปีกบน 6 ชั่วโมง ทันเรเตรียมสดทุกเช้า">
+  <meta name="theme-color" content="#171817">
+  <title>ความต่างของซุปไก่ไพตันกับซุปไก่ใส | ทันเรและไพตัน | Menlabo Sakaba</title>
+  <link rel="canonical" href="https://www.menlabo-pattaya.com/th/journal/chicken-soup">
+  <meta property="og:title" content="ความต่างของซุปไก่ไพตันกับซุปไก่ใส | ทันเรและไพตัน | Menlabo Sakaba">
+  <meta property="og:description" content="ความต่างของน้ำซุปไก่ไพตันกับซุปไก่ใส (ทันเร) อธิบายจากราเมนสองชามของ MENLABO พัทยา ไพตันเคี่ยวโครงไก่และปีกบน 6 ชั่วโมง ทันเรเตรียมสดทุกเช้า">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.menlabo-pattaya.com/th/journal/chicken-soup">
+  <meta property="og:image" content="https://www.menlabo-pattaya.com/assets/images/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ความต่างของซุปไก่ไพตันกับซุปไก่ใส | ทันเรและไพตัน | Menlabo Sakaba">
+  <meta name="twitter:description" content="ความต่างของน้ำซุปไก่ไพตันกับซุปไก่ใส (ทันเร) อธิบายจากราเมนสองชามของ MENLABO พัทยา ไพตันเคี่ยวโครงไก่และปีกบน 6 ชั่วโมง ทันเรเตรียมสดทุกเช้า">
+  <meta name="twitter:image" content="https://www.menlabo-pattaya.com/assets/images/ogp.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 2026-11-17 表示速度の改善：文字（Googleフォント）の読み込みで表示を止めない -->
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/main.js" defer></script>
+  <link rel="alternate" hreflang="ja" href="https://www.menlabo-pattaya.com/journal/chicken-soup">
+  <link rel="alternate" hreflang="th" href="https://www.menlabo-pattaya.com/th/journal/chicken-soup">
+  <link rel="alternate" hreflang="en" href="https://www.menlabo-pattaya.com/en/journal/chicken-soup">
+  <link rel="alternate" hreflang="x-default" href="https://www.menlabo-pattaya.com/journal/chicken-soup">
+
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-key="skip-main">ไปยังเนื้อหา</a>
+
+  <header class="site-header site-header--paper" aria-label="เมนูเว็บไซต์">
+    <a class="site-logo site-logo--named" href="/th" aria-label="หน้าแรก Menlabo Sakaba">
+      <img src="../../assets/images/menlabo-logo-mark-kana-red.svg" alt="Menlabo Sakaba" width="82" height="82"><span class="site-logo__name">Menlabo Sakaba</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="เมนูหลัก">
+      <a href="/th/about" data-key="nav-about">เกี่ยวกับ Menlabo</a>
+      <a href="/th/menu" data-key="nav-menu">เมนู</a>
+      <a href="/th/recommended" data-key="nav-recommended">เมนูแนะนำ</a>
+      <a href="/th/access" data-key="nav-access">การเดินทาง</a>
+      <a href="/th/news" data-key="nav-news">ข่าวสาร</a>
+    </nav>
+
+    <div class="desktop-actions">
+      <a href="tel:+66961479518" data-action="phone" data-key="action-phone">โทร</a>
+      <a href="https://lin.ee/7GQmsKU" data-action="line" data-key="action-line">LINE</a>
+      <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" target="_blank" rel="noopener noreferrer" data-key="action-map">แผนที่</a>
+    </div>
+
+    <nav class="header-language-links" aria-label="เลือกภาษา">
+      <a href="/journal/chicken-soup" lang="ja" data-lang="ja" aria-label="日本語" data-key="lang-ja">JP</a>
+      <a href="/th/journal/chicken-soup" lang="th" data-lang="th" aria-current="page" aria-label="ไทย" data-key="lang-th">TH</a>
+      <a href="/en/journal/chicken-soup" lang="en" data-lang="en" aria-label="English" data-key="lang-en">EN</a>
+      <a href="/zh" lang="zh-Hans" data-lang="zh" aria-label="简体中文" data-key="lang-zh">简</a>
+    </nav>
+
+    <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false" data-open-label="เมนู" data-close-label="ปิด">
+      <span class="menu-button__label" data-key="menu-open">เมนู</span>
+      <span class="menu-button__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="เมนูสำหรับมือถือ">
+      <a href="/th/about" data-key="nav-about">เกี่ยวกับ Menlabo</a>
+      <a href="/th/menu" data-key="nav-menu">เมนู</a>
+      <a href="/th/recommended" data-key="nav-recommended">เมนูแนะนำ</a>
+      <a href="/th/access" data-key="nav-access">การเดินทาง</a>
+      <a href="/th/news" data-key="nav-news">ข่าวสาร</a>
+    </nav>
+    <div class="mobile-menu__actions">
+      <a href="tel:+66961479518" data-action="phone" data-key="action-phone">โทร</a>
+      <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" target="_blank" rel="noopener noreferrer" data-key="action-map">แผนที่</a>
+    </div>
+    <nav class="header-language-links header-language-links--mobile" aria-label="เลือกภาษา">
+      <a href="/journal/chicken-soup" lang="ja" data-lang="ja" aria-label="日本語" data-key="lang-ja">JP</a>
+      <a href="/th/journal/chicken-soup" lang="th" data-lang="th" aria-current="page" aria-label="ไทย" data-key="lang-th">TH</a>
+      <a href="/en/journal/chicken-soup" lang="en" data-lang="en" aria-label="English" data-key="lang-en">EN</a>
+      <a href="/zh" lang="zh-Hans" data-lang="zh" aria-label="简体中文" data-key="lang-zh">简</a>
+    </nav>
+  </div>
+
+
+  <main id="main" class="content-page article-page article-page--soup">
+    <article class="content-page__section paper-section" aria-labelledby="page-title">
+      <div class="content-page__inner content-page__inner--narrow">
+        <header class="content-page__heading reveal">
+          <h1 id="page-title">ความต่างของซุปไก่ไพตันกับซุปไก่ใส</h1>
+          <p>ที่ MENLABO ซอยบัวขาว พัทยา เรามีให้ทานทั้งสองแบบ ขออธิบายความต่าง โดยใช้ราเมนสองชามของร้านเป็นตัวอย่าง</p>
+        </header>
+        <nav class="quick-links quick-links--paper">
+      <a href="/th/menu" data-quick="menu">เมนู</a>
+      <a href="/th/access" data-quick="access">การเดินทาง</a>
+      <a href="/th/access#store-info" data-quick="hours">เวลาเปิด</a>
+      <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" data-quick="map" target="_blank" rel="noopener noreferrer">แผนที่</a>
+    </nav>
+
+        <div class="article-body reveal">
+          <h2>ความต่างที่เห็นด้วยตา: ขุ่นหรือใส</h2>
+          <p>ในบรรดาซุปไก่ ซุปที่ขุ่นสีขาวเรียกว่า ไพตัน (白湯) ส่วนซุปที่ใสเรียกว่า ชินตัน (清湯) (<a href="https://www.ajinomoto.co.jp/chukadashi/trptn/" target="_blank" rel="noopener noreferrer">อายิโนะโมะโต๊ะ “Chuka Dashi”</a> เว็บไซต์ภาษาญี่ปุ่น) ที่ MENLABO เราเรียกซุปใสของร้านว่า “ทันเร” (淡麗)</p>
+
+          <h2>ความต่างของรสชาติ: เบาหรือเข้มข้น</h2>
+          <figure class="article-figure">
+            <img src="../../assets/images/tanrei-tori-shoyu-soba-regular.webp" alt="ราเมนน้ำซุปไก่ใสแบบทันเร รสโชยุ" width="1000" height="1000" loading="lazy">
+          </figure>
+          <p><strong>ทันเร (ซุปไก่ใส)</strong> คือน้ำซุปไก่ใสที่เราเคี่ยวจากโครงไก่ในร้านทุกเช้า รสชาติเบา คอซุปสะอาด ทำให้รสชาติของไก่เด่นที่สุด ราเมนทันเรรสเกลือ “ราเมนหมูชาชู น้ำซุปไก่เกลือ” เป็นชามแรกที่ MENLABO เสิร์ฟเมื่อเดือนมีนาคม 2024</p>
+          <figure class="article-figure">
+            <img src="../../assets/images/recommended-paitan-shio.jpg" alt="ราเมนไพตันรสเกลือ น้ำซุปไก่เข้มข้น" width="1600" height="1067" loading="lazy">
+          </figure>
+          <p><strong>ไพตัน</strong> คือน้ำซุปไก่เข้มข้นที่เราเคี่ยวแยกจากทันเร โดยใช้โครงไก่และปีกบนเคี่ยวนาน 6 ชั่วโมง ข้นเหนียว เหมาะกับวันที่อยากทานอะไรเข้มข้นจัดเต็ม</p>
+
+          <h2>เกลือและโชยุ: มีสองรสสำหรับซุปทั้งสองแบบ</h2>
+          <p>รวมเป็น 4 ชาม ได้แก่ ราเมนทันเรรสเกลือ ราเมนทันเรรสโชยุ ราเมนไพตันรสเกลือ และราเมนไพตันรสโชยุ ซุปแต่ละแบบมีทั้งรสเกลือและรสโชยุ วันที่อยากทานรสชาติของไก่แบบเต็ม ๆ เลือกเกลือ วันที่อยากได้ความเข้มของโชยุ ก็เลือกโชยุ</p>
+
+          <h2>เส้นชนิดเดียวกัน</h2>
+          <p>ทั้งสองชามใช้เส้นเล็กชนิดเดียวกัน ผลิตในไทยโดยบริษัทผลิตเส้นจากซัปโปโร</p>
+
+          <h2>ถ้าตัดสินใจไม่ได้</h2>
+          <ul>
+            <li>ปิดท้ายหลังดื่ม หรืออยากรู้รสชาติของไก่แบบตรง ๆ → ทันเร (รสเกลือหรือโชยุ)</li>
+            <li>วันนี้อยากทานให้อิ่มจัดเต็ม → ไพตัน</li>
+          </ul>
+          <p>ซุปไพตันจะจับตัวเมื่อเย็นลง จึงไม่ส่งเดลิเวอรี่ และเสิร์ฟเฉพาะที่ร้านเท่านั้น</p>
+        </div>
+        <nav class="article-end reveal" aria-label="อ่านต่อและข้อมูลร้าน">
+          <p class="article-end__lead">ข้อมูลของร้านดูได้ที่นี่</p>
+          <div class="article-end__links">
+            <a href="/th/menu">เมนูและราคา</a>
+            <a href="/th/access">แผนที่และเวลาเปิด</a>
+            <a href="/th/journal">บทความทั้งหมด</a>
+          </div>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+
+  <footer class="site-footer">
+
+    <nav class="social-links" aria-label="โซเชียลมีเดีย">
+      <a href="https://www.instagram.com/menlabo.pattaya/" data-action="instagram" target="_blank" rel="noopener noreferrer" data-key="social-instagram">Instagram</a>
+      <a href="https://www.facebook.com/menlabo.pattaya" data-action="facebook" target="_blank" rel="noopener noreferrer" data-key="social-facebook">Facebook</a>
+      <a href="https://x.com/menlabo_sakaba" data-action="x" target="_blank" rel="noopener noreferrer" data-key="social-x">X</a>
+    </nav>
+
+    <nav class="language-links" aria-label="เลือกภาษา">
+      <a href="/journal/chicken-soup" lang="ja" data-lang="ja" aria-label="日本語" data-key="lang-ja">日本語</a>
+      <a href="/th/journal/chicken-soup" lang="th" data-lang="th" aria-current="page" aria-label="ไทย" data-key="lang-th">ไทย</a>
+      <a href="/en/journal/chicken-soup" lang="en" data-lang="en" aria-label="English" data-key="lang-en">English</a>
+      <a href="/zh" lang="zh-Hans" data-lang="zh" aria-label="简体中文" data-key="lang-zh">简体中文</a>
+    </nav>
+
+    <nav class="legal-links" aria-label="ข้อมูลผู้ดำเนินการ">
+      <a href="/th/access" data-key="nav-access">การเดินทาง</a>
+      <a href="/th/journal">บทความ</a>
+      <a href="/th/company" data-key="link-company">ข้อมูลบริษัท</a>
+      <a href="/th/privacy" data-key="link-privacy">นโยบายความเป็นส่วนตัว</a>
+    </nav>
+
+    <p class="copyright" data-key="copyright">© Menlabo Sakaba</p>
+  </footer>
+
+
+  <nav class="mobile-actions" aria-label="ติดต่อ">
+    <a href="tel:+66961479518" data-action="phone" data-key="action-phone">โทร</a>
+    <a href="https://lin.ee/7GQmsKU" data-action="line" data-key="action-line">LINE</a>
+    <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" target="_blank" rel="noopener noreferrer" data-key="action-map">แผนที่</a>
+  </nav>
+
+</body>
+</html>
