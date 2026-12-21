@@ -3949,3 +3949,147 @@ body:has(.review-page) {
   flex: 0 0 100%;
   margin-right: 0;
 }
+
+/* 2026-12-21 読み物（日本語の記事3本と一覧）。会社概要・お知らせと同じ紙色の基本ページに、本文の組みだけ足す */
+.article-body {
+  max-width: 40em;
+  margin: 48px auto 0;
+  font-size: 17px;
+  line-height: 2;
+}
+
+.article-body h2 {
+  margin: 56px 0 16px;
+  font-size: clamp(24px, 6vw, 30px);
+  line-height: 1.5;
+}
+
+.article-body h3 {
+  margin: 32px 0 12px;
+  font-size: 20px;
+}
+
+.article-body ol,
+.article-body ul {
+  padding-left: 1.4em;
+}
+
+.article-body li + li {
+  margin-top: 0.6em;
+}
+
+.article-figure {
+  margin: 28px 0;
+}
+
+.article-figure img {
+  width: 100%;
+  height: auto;
+}
+
+.article-figure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.article-table {
+  width: 100%;
+  margin: 12px 0 8px;
+  border-collapse: collapse;
+}
+
+.article-table th,
+.article-table td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-weight: 400;
+}
+
+.article-table td {
+  width: 5em;
+  text-align: right;
+}
+
+.article-table__total th,
+.article-table__total td {
+  font-weight: 700;
+}
+
+.article-note {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.article-end {
+  max-width: 40em;
+  margin: 72px auto 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.article-end__lead {
+  margin-bottom: 16px;
+}
+
+.article-end__links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--action-btn-w));
+  gap: 10px;
+}
+
+.article-end__links a {
+  display: flex;
+  box-sizing: border-box;
+  width: var(--action-btn-w);
+  min-height: var(--action-btn-h);
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border: 1px solid var(--ink);
+  color: var(--paper);
+  background: var(--ink);
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.article-end__links a:hover,
+.article-end__links a:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.article-list {
+  display: grid;
+  gap: 16px;
+  max-width: 40em;
+  margin: 48px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article-list a {
+  display: grid;
+  gap: 6px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+.article-list__title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.article-list__lead {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.article-list a:hover .article-list__title,
+.article-list a:focus-visible .article-list__title {
+  color: var(--accent);
+}
