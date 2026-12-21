@@ -70,6 +70,8 @@
       });
       window.addEventListener("load", function () { setTimeout(start, 3000); });
       document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") start(); });
+      // 2026-12-21 ちえと承認（サイト分析スレッド・案C）：Google広告・サイトリンクからの訪問（URLにgclid・gbraid・wbraid）は、すぐ離れても数えられるよう、HTML解析直後に非同期で読み込む。それ以外は上の遅延読み込みのまま
+      if (/[?&](gclid|gbraid|wbraid)=/.test(location.search)) start();
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
