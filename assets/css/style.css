@@ -4151,3 +4151,40 @@ body:has(.review-page) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* 2026-12-29 読み物ページの上下の余白：見出しと中身 16px、区切り線の上下とかたまりの中 32px、節の間 56px（広い画面は64px） */
+.article-page .content-page__heading {
+  padding-bottom: 32px;
+}
+
+.article-page .quick-links {
+  margin-top: 32px;
+}
+
+.article-page .article-body {
+  margin-top: 56px;
+}
+
+.article-page .article-body h3 {
+  margin: 32px 0 16px;
+}
+
+.article-page .article-figure {
+  margin: 32px 0;
+}
+
+.article-page .article-body h2 + .article-figure {
+  margin-top: 0;
+}
+
+.article-page .article-end {
+  margin-top: 56px;
+}
+
+@media (min-width: 720px) {
+  .article-page .article-body,
+  .article-page .article-body h2,
+  .article-page .article-end {
+    margin-top: 64px;
+  }
+}
