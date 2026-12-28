@@ -4116,3 +4116,38 @@ body:has(.review-page) {
   font-size: 16px;
   line-height: 1.9;
 }
+
+/* 2026-12-28 読み物ページ：見出し・ボタン・本文・写真の左右の端を、ボタン4つ分の1本の列にそろえる */
+.article-page .content-page__inner--narrow {
+  max-width: calc(4 * var(--action-btn-w) + 30px);
+}
+
+.article-page .article-body,
+.article-page .article-end,
+.article-page .article-list {
+  max-width: none;
+}
+
+.article-page .quick-links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+}
+
+.article-page .quick-links a {
+  width: 100%;
+}
+
+.article-page .article-end {
+  text-align: center;
+}
+
+.article-page .article-end__links {
+  grid-template-columns: repeat(auto-fit, var(--action-btn-w));
+  justify-content: center;
+}
+
+@media (min-width: 720px) {
+  .article-page .quick-links {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
