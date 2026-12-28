@@ -4093,3 +4093,26 @@ body:has(.review-page) {
 .article-list a:focus-visible .article-list__title {
   color: var(--accent);
 }
+
+/* 2026-12-28 SSDから選んだ写真3枚（特製の一例・夜のゲート） */
+.access-way__night {
+  max-width: var(--content-width);
+  margin: 48px auto 0;
+}
+
+.ramen-tokusei {
+  max-width: 880px;
+  margin: 56px auto 0;
+}
+
+.ramen-tokusei img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ramen-tokusei figcaption {
+  padding-top: 18px;
+  font-size: 16px;
+  line-height: 1.9;
+}
