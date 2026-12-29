@@ -329,3 +329,20 @@ if (tocLinks.length) {
   addEventListener("scroll", mark, { passive: true });
   mark();
 }
+
+// 2026-12-29 下まで読んでもメニューへ移れるように、上へ戻る動きのときだけヘッダーを出す
+const stickyHeader = document.querySelector(".site-header");
+if (stickyHeader) {
+  let lastY = window.scrollY;
+  const setStuck = (on) => {
+    stickyHeader.classList.toggle("is-stuck", on);
+    document.body.classList.toggle("has-stuck-header", on);
+    document.body.style.setProperty("--stuck-height", `${stickyHeader.offsetHeight}px`);
+  };
+  addEventListener("scroll", () => {
+    const y = window.scrollY;
+    if (y >= 600 && Math.abs(y - lastY) <= 8) return;
+    setStuck(y >= 600 && y < lastY);
+    lastY = y;
+  }, { passive: true });
+}

@@ -4419,3 +4419,25 @@ h1, h2, h3, h4, p, li, figcaption, dd { text-wrap: pretty; }
   .access-hours .access-hours__details { justify-self: stretch; }
   .access-hours .line-link { margin-top: 24px; }
 }
+/* 2026-12-29 回遊：上へ戻る動きのときだけ出す細いヘッダー */
+.site-header.is-stuck { position: fixed; min-height: 0; align-items: center; padding-block: 8px; background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+.site-header.is-stuck .site-logo { width: auto; }
+.site-header.is-stuck .site-logo img { width: 48px; filter: invert(1); }
+.site-header.is-stuck .menu-button { min-height: 48px; }
+.has-stuck-header .category-toc { top: 72px; }
+.menu-category, .recommended-category { scroll-margin-top: 152px; }
+@media (min-width: 992px) {
+  .has-stuck-header .category-toc { top: var(--stuck-height, 72px); }
+}
+@media (min-width: 992px) {
+  .site-header.is-stuck { flex-wrap: nowrap; }
+  .site-header.is-stuck .desktop-nav { position: static; margin: 0 auto; padding: 0; background: transparent; color: var(--ink); transform: none; }
+  .site-header.is-stuck .desktop-nav a { color: var(--ink); text-shadow: none; white-space: nowrap; }
+}
+@media (min-width: 992px) and (max-width: 1360px) {
+  .site-header.is-stuck .site-logo__name, .site-header.is-stuck .header-language-links { display: none; }
+}
+@media (min-width: 768px) {
+  .gateways:not(:has(.gateway--access)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gateways:not(:has(.gateway--access)) .gateway { min-height: 36vw; }
+}
