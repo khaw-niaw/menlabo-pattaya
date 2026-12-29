@@ -4441,3 +4441,13 @@ h1, h2, h3, h4, p, li, figcaption, dd { text-wrap: pretty; }
   .gateways:not(:has(.gateway--access)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gateways:not(:has(.gateway--access)) .gateway { min-height: 36vw; }
 }
+/* 2026-12-29 ちえと指摘「バナー大きすぎます」：入口が2枚以下のページは小さいカードを中央に並べる（3枚のトップは変えない） */
+.gateways:not(:has(> :nth-child(3))) .gateway { min-height: 46vw; font-size: 24px; }
+@media (min-width: 768px) {
+  .gateways:not(:has(> :nth-child(3))) { grid-template-columns: repeat(auto-fit, 320px); justify-content: center; }
+  .gateways:not(:has(> :nth-child(3))) .gateway { min-height: 240px; }
+}
+@media (max-width: 767px) {
+  .gateways:not(:has(> :nth-child(3))) .gateway { min-height: 52vw; }
+  .gateways:not(:has(> :nth-child(3))) .gateway--menu { background-size: auto 92%; background-position: center top; }
+}
