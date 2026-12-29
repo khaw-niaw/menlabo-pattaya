@@ -4188,3 +4188,13 @@ body:has(.review-page) {
     margin-top: 64px;
   }
 }
+
+/* 2026-12-29 992〜1199px（小さいノートPC・横向きのタブレット）で上のメニューが語の途中で折れたため、この幅だけメニューを2段目に下ろす */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .site-header { flex-wrap: wrap; align-content: flex-start; row-gap: 6px; padding-top: 14px; padding-bottom: 8px; }
+  .site-header .site-logo { margin-right: auto; }
+  .desktop-actions { margin-right: 16px; }
+  .desktop-nav { order: 1; width: 100%; justify-content: flex-end; gap: 32px; }
+  .desktop-nav a { white-space: nowrap; }
+  .site-header:not(.site-header--paper) .desktop-nav { width: auto; margin-left: auto; padding: 0 16px; background: rgba(23, 18, 16, 0.72); }
+}
