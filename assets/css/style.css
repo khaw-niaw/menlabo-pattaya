@@ -4403,3 +4403,19 @@ h1, h2, h3, h4, p, li, figcaption, dd { text-wrap: pretty; }
   .menu-content .menu-introduction { max-width: var(--content-width); margin-inline: auto; text-align: center; }
   .menu-content .menu-introduction p { margin-inline: auto; }
 }
+/* 2026-12-29 ちえと指摘：節の間が空きすぎる。上下の余白を詰める */
+.paper-section { padding-top: 56px; padding-bottom: 56px; }
+.access-photos.paper-section, .access-map.paper-section, .access-route.paper-section { padding-top: 24px; }
+@media (min-width: 768px) {
+  .paper-section { padding-top: 64px; padding-bottom: 64px; }
+  .access-photos.paper-section, .access-map.paper-section, .access-route.paper-section { padding-top: 24px; }
+}
+@media (min-width: 992px) {
+  .access-location.paper-section, .access-hours.paper-section { padding-inline: max(var(--gutter), (100% - var(--content-width)) / 2); }
+  .access-location { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); column-gap: 48px; align-items: start; }
+  .access-location .access-reading, .access-location .access-aerial { max-width: none; width: 100%; margin: 0; }
+  .access-hours .access-reading { display: grid; max-width: none; margin: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); column-gap: 48px; align-items: start; justify-items: start; }
+  .access-hours .access-reading h2 { grid-row: 1 / span 2; margin: 0; }
+  .access-hours .access-hours__details { justify-self: stretch; }
+  .access-hours .line-link { margin-top: 24px; }
+}
