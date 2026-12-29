@@ -1,0 +1,230 @@
+<!-- build.pyで生成。直接編集しない。部品は src/ を直す。 -->
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+
+  <!-- Google tag (gtag.js)：本番ドメインでだけ読み込む（手元の確認やVercelのプレビューで本番の解析を汚さないため。2026-11-11 Claude） -->
+  <script id="google-tag" data-ga4-id="G-L9W79GXPE1" data-production-host="www.menlabo-pattaya.com">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var tag = document.getElementById("google-tag");
+      var id = tag.dataset.ga4Id;
+      if (!id || location.hostname !== tag.dataset.productionHost) return;
+      // 2026-11-17 ちえと承認（GA4点検）：手元の確認画面や確認用URLから本番へ移ったタブは、そのタブの間ずっと計測しない
+      try {
+        var from = document.referrer ? new URL(document.referrer).hostname : "";
+        if (/^(localhost|127\.0\.0\.1)$|\.local$|\.vercel\.app$/.test(from)) sessionStorage.setItem("menlabo_internal", "1");
+        if (sessionStorage.getItem("menlabo_internal") === "1") return;
+      } catch (error) {}
+      // 2026-12-04 サイト分析スレッドの依頼：① 言語の自動振り分けの前に保存した元の参照元を、移動後のページで渡す（使ったら消す。無ければ何もしない）
+      // ② ?internal=1 で一度開いた端末は traffic_type=internal を付けて送る（送らないのではなく印を付け、GA4のフィルタで除外する）
+      var config = {};
+      try {
+        var originalReferrer = sessionStorage.getItem("menlabo_orig_ref");
+        if (originalReferrer) {
+          config.page_referrer = originalReferrer;
+          sessionStorage.removeItem("menlabo_orig_ref");
+        }
+      } catch (error) {}
+      try {
+        if (new URLSearchParams(location.search).get("internal") === "1") localStorage.setItem("menlabo_internal_device", "1");
+        if (localStorage.getItem("menlabo_internal_device") === "1") config.traffic_type = "internal";
+      } catch (error) {}
+      gtag("js", new Date());
+      gtag("config", id, config);
+      // 2026-11-18 ちえと承認（表示速度）：タグ本体は、最初の画面を出し終えてから読み込む。
+      // 読み込み完了の3秒後か、最初の操作（タップ・スクロール・キー）か、ページを離れるときの早いほう。それまでのイベントは dataLayer にたまり、読み込み後に送られる
+      var started = false;
+      var start = function () {
+        if (started) return;
+        started = true;
+        var loader = document.createElement("script");
+        loader.async = true;
+        loader.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+        document.head.appendChild(loader);
+      };
+      ["pointerdown", "touchstart", "keydown", "scroll"].forEach(function (name) {
+        window.addEventListener(name, start, { once: true, passive: true });
+      });
+      window.addEventListener("load", function () { setTimeout(start, 3000); });
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") start(); });
+      // 2026-12-21 ちえと承認（サイト分析スレッド・案C）：Google広告・サイトリンクからの訪問（URLにgclid・gbraid・wbraid）は、すぐ離れても数えられるよう、HTML解析直後に非同期で読み込む。それ以外は上の遅延読み込みのまま
+      if (/[?&](gclid|gbraid|wbraid)=/.test(location.search)) start();
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="大阪居酒屋MENLABO酒场的新菜单、休息日与活动通知。">
+  <meta name="theme-color" content="#171817">
+  <title>最新消息｜大阪居酒屋 MENLABO酒场</title>
+  <link rel="canonical" href="https://www.menlabo-pattaya.com/zh/news">
+  <meta property="og:title" content="最新消息｜大阪居酒屋 MENLABO酒场">
+  <meta property="og:description" content="大阪居酒屋MENLABO酒场的新菜单、休息日与活动通知。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.menlabo-pattaya.com/zh/news">
+  <meta property="og:image" content="https://www.menlabo-pattaya.com/assets/images/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="最新消息｜大阪居酒屋 MENLABO酒场">
+  <meta name="twitter:description" content="大阪居酒屋MENLABO酒场的新菜单、休息日与活动通知。">
+  <meta name="twitter:image" content="https://www.menlabo-pattaya.com/assets/images/ogp.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 2026-11-17 表示速度の改善：文字（Googleフォント）の読み込みで表示を止めない -->
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+  <link rel="alternate" hreflang="ja" href="https://www.menlabo-pattaya.com/news">
+  <link rel="alternate" hreflang="th" href="https://www.menlabo-pattaya.com/th/news">
+  <link rel="alternate" hreflang="en" href="https://www.menlabo-pattaya.com/en/news">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.menlabo-pattaya.com/zh/news">
+  <link rel="alternate" hreflang="x-default" href="https://www.menlabo-pattaya.com/news">
+
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-key="skip-main">跳至主要内容</a>
+
+  <header class="site-header site-header--paper" aria-label="网站导航">
+    <a class="site-logo site-logo--named" href="/zh" aria-label="MENLABO酒場首页">
+      <img src="../assets/images/menlabo-logo-mark-kana-red.svg" alt="MENLABO酒場" width="82" height="82"><span class="site-logo__name">MENLABO酒場</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      <a href="/zh/about" data-key="nav-about">了解MENLABO</a>
+      <a href="/zh/menu" data-key="nav-menu">菜单</a>
+      <a href="/zh/recommended" data-key="nav-recommended">推荐菜品</a>
+      <a href="/zh/access" data-key="nav-access">交通信息</a>
+      <a href="/zh/news" data-key="nav-news">最新消息</a>
+    </nav>
+
+    <div class="desktop-actions">
+      <a href="tel:+66961479518" data-action="phone" data-key="action-phone">电话</a>
+      <a href="https://lin.ee/7GQmsKU" data-action="line" data-key="action-line">LINE</a>
+      <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" target="_blank" rel="noopener noreferrer" data-key="action-map">地图</a>
+    </div>
+
+    <nav class="header-language-links" aria-label="语言选择">
+      <a href="/news" lang="ja" data-lang="ja" aria-label="日本語" data-key="lang-ja">JP</a>
+      <a href="/th/news" lang="th" data-lang="th" aria-label="ไทย" data-key="lang-th">TH</a>
+      <a href="/en/news" lang="en" data-lang="en" aria-label="English" data-key="lang-en">EN</a>
+      <a href="/zh/news" lang="zh-Hans" data-lang="zh" aria-current="page" aria-label="简体中文" data-key="lang-zh">简</a>
+    </nav>
+
+    <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false" data-open-label="菜单" data-close-label="关闭">
+      <span class="menu-button__label" data-key="menu-open">菜单</span>
+      <span class="menu-button__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="移动端菜单">
+      <a href="/zh/about" data-key="nav-about">了解MENLABO</a>
+      <a href="/zh/menu" data-key="nav-menu">菜单</a>
+      <a href="/zh/recommended" data-key="nav-recommended">推荐菜品</a>
+      <a href="/zh/access" data-key="nav-access">交通信息</a>
+      <a href="/zh/news" data-key="nav-news">最新消息</a>
+    </nav>
+    <div class="mobile-menu__actions">
+      <a href="tel:+66961479518" data-action="phone" data-key="action-phone">电话</a>
+      <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" target="_blank" rel="noopener noreferrer" data-key="action-map">地图</a>
+    </div>
+    <nav class="header-language-links header-language-links--mobile" aria-label="语言选择">
+      <a href="/news" lang="ja" data-lang="ja" aria-label="日本語" data-key="lang-ja">JP</a>
+      <a href="/th/news" lang="th" data-lang="th" aria-label="ไทย" data-key="lang-th">TH</a>
+      <a href="/en/news" lang="en" data-lang="en" aria-label="English" data-key="lang-en">EN</a>
+      <a href="/zh/news" lang="zh-Hans" data-lang="zh" aria-current="page" aria-label="简体中文" data-key="lang-zh">简</a>
+    </nav>
+  </div>
+
+
+  <main id="main" class="content-page news-page">
+    <section class="content-page__section paper-section" aria-labelledby="page-title">
+      <div class="content-page__inner">
+        <header class="content-page__heading reveal">
+          <h1 id="page-title" data-key="page-heading">最新消息</h1>
+          <p data-key="page-lead">新菜单、休息日与活动通知</p>
+        </header>
+        <nav class="quick-links quick-links--paper">
+      <a href="/zh/menu" data-quick="menu">菜单</a>
+      <a href="/zh/recommended" data-quick="recommended">推荐菜品</a>
+      <a href="/zh/ramen" data-quick="ramen">拉面</a>
+      <a href="/zh/access" data-quick="access">交通信息</a>
+    </nav>
+
+        <div class="news-index reveal">
+        <article class="news-index__item" data-news-date="2026-12-01">
+          <time datetime="2026-12-01">2026.12.01</time>
+          <div><h2><span class="ph">12月2日起启用新菜单</span></h2><p>自12月2日（周三）起启用新菜单，增加了厚切低温叉烧猪排、回锅肉等大阪居酒屋风味菜肴。欢迎到店品尝。</p></div>
+        </article>
+        <article class="news-index__item" data-news-date="2026-10">
+          <time datetime="2026-10">2026.10</time>
+          <div><h2><span class="ph">店名已更名为 大阪居酒屋 MENLABO酒場</span></h2><p>MENLABO已更名为大阪居酒屋 MENLABO酒場。包括清汤鸡汤拉面（酱油）在内的拉面仍继续供应。菜单册也配合新店名进行了更新。</p></div>
+        </article>
+        <article class="news-index__item" data-news-date="2026-06">
+          <time datetime="2026-06">2026.06</time>
+          <div><h2><span class="ph">开始提供午餐</span></h2><p>11:00至15:00提供定食与拉面午餐。15:00起可点全部菜单。</p></div>
+        </article>
+        <article class="news-index__item" data-news-date="2026-05">
+          <time datetime="2026-05">2026.05</time>
+          <div><h2><span class="ph">可以用拉面收尾的正宗大阪居酒屋</span></h2><p>菜单全面更新，提供日式炸鸡、日式煎饺、高汤玉子烧等大阪居酒屋菜肴与日本酒。最后仍可以用拉面收尾。</p></div>
+        </article>
+        <article class="news-index__item" data-news-date="2024-09">
+          <time datetime="2024-09">2024.09</time>
+          <div><h2><span class="ph">晚间开始提供拉面居酒屋服务</span></h2><p>除了拉面外，晚间还开始提供日本酒与小菜。</p></div>
+        </article>
+        <article class="news-index__item" data-news-date="2024-06">
+          <time datetime="2024-06">2024.06</time>
+          <div><h2><span class="ph">开始供应清汤鸡汤拉面 酱油味</span></h2><p>继清汤鸡汤拉面盐味之后，开始供应清汤鸡汤拉面酱油味。</p></div>
+        </article>
+        <article class="news-index__item" data-news-date="2024-03">
+          <time datetime="2024-03">2024.03</time>
+          <div><h2><span class="ph">MENLABO在芭提雅开业</span></h2><p>拉面店MENLABO在芭提雅Soi Buakhao开业。最初的菜单是清汤鸡汤拉面盐味。</p></div>
+        </article>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+
+    <nav class="social-links" aria-label="社交媒体">
+      <a href="https://www.instagram.com/menlabo.pattaya/" data-action="instagram" target="_blank" rel="noopener noreferrer" data-key="social-instagram">Instagram</a>
+      <a href="https://www.facebook.com/menlabo.pattaya" data-action="facebook" target="_blank" rel="noopener noreferrer" data-key="social-facebook">Facebook</a>
+      <a href="https://x.com/menlabo_sakaba" data-action="x" target="_blank" rel="noopener noreferrer" data-key="social-x">X</a>
+    </nav>
+
+    <nav class="language-links" aria-label="语言选择">
+      <a href="/news" lang="ja" data-lang="ja" aria-label="日本語" data-key="lang-ja">日本語</a>
+      <a href="/th/news" lang="th" data-lang="th" aria-label="ไทย" data-key="lang-th">ไทย</a>
+      <a href="/en/news" lang="en" data-lang="en" aria-label="English" data-key="lang-en">English</a>
+      <a href="/zh/news" lang="zh-Hans" data-lang="zh" aria-current="page" aria-label="简体中文" data-key="lang-zh">简体中文</a>
+    </nav>
+
+    <nav class="legal-links" aria-label="运营信息">
+      <a href="/zh/access" data-key="nav-access">交通信息</a>
+      
+      <a href="/en/company" data-key="link-company">公司信息（英文）</a>
+      <a href="/en/privacy" data-key="link-privacy">隐私政策（英文）</a>
+    </nav>
+
+    <p class="copyright" data-key="copyright">© MENLABO酒場</p>
+  </footer>
+
+
+  <nav class="mobile-actions" aria-label="联系方式">
+    <a href="tel:+66961479518" data-action="phone" data-key="action-phone">电话</a>
+    <a href="https://lin.ee/7GQmsKU" data-action="line" data-key="action-line">LINE</a>
+    <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" target="_blank" rel="noopener noreferrer" data-key="action-map">地图</a>
+  </nav>
+
+</body>
+</html>

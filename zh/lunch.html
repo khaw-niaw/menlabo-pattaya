@@ -78,6 +78,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" as="image" href="../assets/images/lunch.webp" fetchpriority="high">
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/main.js" defer></script>
   <link rel="alternate" hreflang="ja" href="https://www.menlabo-pattaya.com/lunch">
@@ -97,11 +98,11 @@
     </a>
 
     <nav class="desktop-nav" aria-label="主导航">
-      <a href="/zh" data-key="nav-about">了解MENLABO</a>
+      <a href="/zh/about" data-key="nav-about">了解MENLABO</a>
       <a href="/zh/menu" data-key="nav-menu">菜单</a>
       <a href="/zh/recommended" data-key="nav-recommended">推荐菜品</a>
       <a href="/zh/access" data-key="nav-access">交通信息</a>
-      <a href="/zh" data-key="nav-news">最新消息</a>
+      <a href="/zh/news" data-key="nav-news">最新消息</a>
     </nav>
 
     <div class="desktop-actions">
@@ -125,11 +126,11 @@
 
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav aria-label="移动端菜单">
-      <a href="/zh" data-key="nav-about">了解MENLABO</a>
+      <a href="/zh/about" data-key="nav-about">了解MENLABO</a>
       <a href="/zh/menu" data-key="nav-menu">菜单</a>
       <a href="/zh/recommended" data-key="nav-recommended">推荐菜品</a>
       <a href="/zh/access" data-key="nav-access">交通信息</a>
-      <a href="/zh" data-key="nav-news">最新消息</a>
+      <a href="/zh/news" data-key="nav-news">最新消息</a>
     </nav>
     <div class="mobile-menu__actions">
       <a href="tel:+66961479518" data-action="phone" data-key="action-phone">电话</a>
@@ -150,19 +151,13 @@
       <div class="menu-hero__content">
         <h1 id="page-title" data-key="page-heading">午餐</h1>
         <p data-key="page-lead">午间定食与拉面加购套餐</p>
-        <nav class="quick-links">
-      <a href="/zh/menu" data-quick="menu">菜单</a>
-      <a href="/zh/access" data-quick="access">交通信息</a>
-      <a href="/zh/access#store-info" data-quick="hours">营业时间</a>
-      <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" data-quick="map" target="_blank" rel="noopener noreferrer">地图</a>
-    </nav>
-
+        
       </div>
     <nav class="menu-tabs" aria-label="菜单分类">
       <a href="/zh/menu">晚餐</a>
       <a href="/zh/lunch" aria-current="page">午餐</a>
       <a href="/zh/recommended">推荐</a>
-      <a href="/zh">饮品</a>
+      <a href="/zh/drinks">饮品</a>
     </nav>
 
     </section>
@@ -181,31 +176,31 @@
       <div class="menu-photo-grid">
         <figure class="menu-photo" data-menu-id="LU004">
           <div class="menu-photo__image"><img src="../assets/images/pos/LU004.jpg" alt="猪肉韭菜炒豆芽定食" width="400" height="300" loading="lazy"></div>
-          <figcaption><span class="menu-item__name">猪肉韭菜炒豆芽定食</span><span class="menu-item__price">189</span></figcaption>
+          <figcaption><span class="menu-item__name">猪肉韭菜炒豆芽<span class="nw">定食</span></span><span class="menu-item__price">189</span></figcaption>
         </figure>
         <figure class="menu-photo" data-menu-id="LU007">
           <div class="menu-photo__image"><img src="../assets/images/pos/LU007.jpg" alt="南蛮炸鸡定食" width="400" height="300" loading="lazy"></div>
-          <figcaption><span class="menu-item__name">南蛮炸鸡定食</span><span class="menu-item__price">189</span></figcaption>
+          <figcaption><span class="menu-item__name">南蛮炸鸡<span class="nw">定食</span></span><span class="menu-item__price">189</span></figcaption>
         </figure>
         <figure class="menu-photo" data-menu-id="LU009">
           <div class="menu-photo__image"><img src="../assets/images/pos/LU009.jpg" alt="叉烧煎蛋定食" width="400" height="300" loading="lazy"></div>
-          <figcaption><span class="menu-item__name">叉烧煎蛋定食</span><span class="menu-item__price">189</span></figcaption>
+          <figcaption><span class="menu-item__name">叉烧煎蛋<span class="nw">定食</span></span><span class="menu-item__price">189</span></figcaption>
         </figure>
         <figure class="menu-photo" data-menu-id="LU003">
           <div class="menu-photo__image"><img src="../assets/images/pos/LU003.jpg" alt="泡菜炒猪肉定食" width="400" height="300" loading="lazy"></div>
-          <figcaption><span class="menu-item__name">泡菜炒猪肉定食</span><span class="menu-item__price">189</span></figcaption>
+          <figcaption><span class="menu-item__name">泡菜炒猪肉<span class="nw">定食</span></span><span class="menu-item__price">189</span></figcaption>
         </figure>
         <figure class="menu-photo" data-menu-id="LU006">
           <div class="menu-photo__image"><img src="../assets/images/pos/LU006.jpg" alt="日式炸鸡定食" width="400" height="300" loading="lazy"></div>
-          <figcaption><span class="menu-item__name">日式炸鸡定食</span><span class="menu-item__price">159</span></figcaption>
+          <figcaption><span class="menu-item__name">日式炸鸡<span class="nw">定食</span></span><span class="menu-item__price">159</span></figcaption>
         </figure>
         <figure class="menu-photo" data-menu-id="LU005">
           <div class="menu-photo__image"><img src="../assets/images/pos/LU005.jpg" alt="大众烤猪肉定食" width="400" height="300" loading="lazy"></div>
-          <figcaption><span class="menu-item__name">大众烤猪肉定食</span><span class="menu-item__price">189</span></figcaption>
+          <figcaption><span class="menu-item__name">大众烤猪肉<span class="nw">定食</span></span><span class="menu-item__price">189</span></figcaption>
         </figure>
         <figure class="menu-photo" data-menu-id="LU015">
           <div class="menu-photo__image"><img src="../assets/images/pos/LU015.jpg" alt="综合炸物定食" width="400" height="300" loading="lazy"></div>
-          <figcaption><span class="menu-item__name">综合炸物定食</span><span class="menu-item__price">199</span></figcaption>
+          <figcaption><span class="menu-item__name">综合炸物<span class="nw">定食</span></span><span class="menu-item__price">199</span></figcaption>
         </figure>
       </div>
     </section>
@@ -214,27 +209,27 @@
       <div class="menu-photo-grid">
         <figure class="menu-photo" data-menu-id="ST001">
           <div class="menu-photo__image"><img src="../assets/images/pos/ST001.jpg" alt="半份炒饭套餐" width="400" height="300" loading="lazy"></div>
-          <figcaption><span class="menu-item__name">半份炒饭套餐</span><span class="menu-item__price">70</span></figcaption>
+          <figcaption><span class="menu-item__name">半份炒饭<span class="nw">套餐</span></span><span class="menu-item__price">70</span></figcaption>
         </figure>
         <figure class="menu-photo" data-menu-id="ST003">
           <div class="menu-photo__image"><img src="../assets/images/pos/ST003.jpg" alt="日式炸鸡套餐" width="400" height="300" loading="lazy"></div>
-          <figcaption><span class="menu-item__name">日式炸鸡套餐</span><span class="menu-item__price">70</span></figcaption>
+          <figcaption><span class="menu-item__name">日式炸鸡<span class="nw">套餐</span></span><span class="menu-item__price">70</span></figcaption>
         </figure>
         <figure class="menu-photo" data-menu-id="ST004">
           <div class="menu-photo__image"><img src="../assets/images/pos/ST004.jpg" alt="日式煎饺套餐" width="400" height="300" loading="lazy"></div>
-          <figcaption><span class="menu-item__name">日式煎饺套餐</span><span class="menu-item__price">70</span></figcaption>
+          <figcaption><span class="menu-item__name">日式煎饺<span class="nw">套餐</span></span><span class="menu-item__price">70</span></figcaption>
         </figure>
         <figure class="menu-photo" data-menu-id="ST005">
           <div class="menu-photo__image"><img src="../assets/images/pos/ST005.jpg" alt="低温叉烧盖饭套餐" width="400" height="300" loading="lazy"></div>
-          <figcaption><span class="menu-item__name">低温叉烧盖饭套餐</span><span class="menu-item__price">70</span></figcaption>
+          <figcaption><span class="menu-item__name">低温叉烧盖饭<span class="nw">套餐</span></span><span class="menu-item__price">70</span></figcaption>
         </figure>
         <figure class="menu-photo" data-menu-id="ST006">
           <div class="menu-photo__image"><img src="../assets/images/pos/ST006.jpg" alt="五花叉烧盖饭套餐" width="400" height="300" loading="lazy"></div>
-          <figcaption><span class="menu-item__name">五花叉烧盖饭套餐</span><span class="menu-item__price">80</span></figcaption>
+          <figcaption><span class="menu-item__name">五花叉烧盖饭<span class="nw">套餐</span></span><span class="menu-item__price">80</span></figcaption>
         </figure>
       </div>
       <ul class="menu-list">
-        <li class="menu-list__row" data-menu-id="ST002"><span class="menu-item__name">饱腹套餐</span><span class="menu-item__price">110</span></li>
+        <li class="menu-list__row" data-menu-id="ST002"><span class="menu-item__name">饱腹<span class="nw">套餐</span></span><span class="menu-item__price">110</span></li>
       </ul>
     </section>
       <p class="vat-note" data-key="vat-note">价格均为泰铢（已含VAT）</p>
@@ -282,8 +277,8 @@
     <nav class="legal-links" aria-label="运营信息">
       <a href="/zh/access" data-key="nav-access">交通信息</a>
       
-      <a href="/zh" data-key="link-company">公司信息</a>
-      <a href="/zh" data-key="link-privacy">隐私政策</a>
+      <a href="/en/company" data-key="link-company">公司信息（英文）</a>
+      <a href="/en/privacy" data-key="link-privacy">隐私政策（英文）</a>
     </nav>
 
     <p class="copyright" data-key="copyright">© MENLABO酒場</p>
