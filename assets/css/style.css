@@ -4396,3 +4396,10 @@ h1, h2, h3, h4, p, li, figcaption, dd { text-wrap: pretty; }
 .news-index__item { scroll-margin-top: 104px; }
 /* 2026-12-29 ちえと指摘：横長の入口（トップ以外のページ）でもメニューブックが切れないよう、画像全体を枠に収める */
 .gateway--menu { background-size: contain; background-repeat: no-repeat; background-color: #261e1a; }
+/* 2026-12-29 ちえと指摘：カテゴリ一覧が左に寄る。パソコンは中央にそろえる（スマホは横に送る並びのまま） */
+@media (min-width: 992px) { .category-toc { justify-content: center; } }
+@media (min-width: 992px) {
+  .menu-content .delivery-bar { justify-content: center; text-align: center; margin-inline: auto; }
+  .menu-content .menu-introduction { max-width: var(--content-width); margin-inline: auto; text-align: center; }
+  .menu-content .menu-introduction p { margin-inline: auto; }
+}
