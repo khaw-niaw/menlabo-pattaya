@@ -310,3 +310,22 @@ if (analyticsMenuPage) {
 if (analyticsMenuPage === "recommended") {
   sendAnalyticsEvent("recommended_view", { language: analyticsLanguage });
 }
+
+// 分類の帯で、いま見ている分類に印を付ける
+const tocLinks = [...document.querySelectorAll(".category-toc a[href^='#']")];
+if (tocLinks.length) {
+  const mark = () => {
+    let current = tocLinks[0];
+    tocLinks.forEach((link) => {
+      const target = document.getElementById(link.hash.slice(1));
+      if (target && target.getBoundingClientRect().top < 160) current = link;
+    });
+    tocLinks.forEach((link) => link.toggleAttribute("data-current", link === current));
+    tocLinks.forEach((link) => link === current ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current"));
+    const bar = current.closest(".category-toc");
+    const box = current.getBoundingClientRect(), frame = bar.getBoundingClientRect();
+    if (box.left < frame.left || box.right > frame.right) bar.scrollLeft += box.left - frame.left - 16;
+  };
+  addEventListener("scroll", mark, { passive: true });
+  mark();
+}

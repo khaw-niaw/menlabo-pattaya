@@ -78,6 +78,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" as="image" href="assets/images/access-exterior.webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
   <link rel="alternate" hreflang="ja" href="https://www.menlabo-pattaya.com/access">
@@ -182,17 +183,6 @@
       <div class="access-hero__content">
         <h1 id="page-title" data-key="page-heading">アクセス</h1>
         <p data-key="hero-lead">ツリータウン内・提灯が目印の、黒い建物</p>
-        <div class="access-hero__actions">
-          <a class="line-link line-link--light" href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" target="_blank" rel="noopener noreferrer" data-key="open-map">Googleマップで開く</a>
-          <a class="line-link line-link--light" href="tel:+66961479518" data-action="phone" data-key="call-store">電話する</a>
-        </div>
-        <nav class="quick-links">
-      <a href="/menu" data-quick="menu">メニュー</a>
-      <a href="/access" data-quick="access">アクセス</a>
-      <a href="/access#store-info" data-quick="hours">営業時間</a>
-      <a href="https://maps.app.goo.gl/t9EeHTfAjPL7jj5u8" data-action="map" data-quick="map" target="_blank" rel="noopener noreferrer">地図</a>
-    </nav>
-
       </div>
     </section>
 
@@ -211,6 +201,18 @@
       </figure>
     </section>
 
+    <section class="access-hours paper-section" aria-labelledby="hours-title">
+      <div class="access-reading reveal">
+        <h2 id="hours-title" data-key="hours-heading">営業時間</h2>
+        <div class="access-hours__details">
+          <p data-key="hours-lunch-access">昼 11:00–15:00（定食・ラーメン）</p>
+          <p data-key="hours-night-access">夜 15:00–24:00（全メニュー）</p>
+          <p data-key="hours-closed-access">定休日 火曜日</p>
+          <p data-key="hours-last-entry-access">最終入店・ラストオーダー 23:40</p>
+        </div>
+        <a class="line-link" href="tel:+66961479518" data-action="phone" data-key="call-store">電話する</a>
+      </div>
+    </section>
     <section class="access-way paper-section" aria-labelledby="way-title">
       <div class="section-title reveal">
         <h2 id="way-title" data-key="way-heading">入口から店まで</h2>
@@ -358,18 +360,6 @@
       </div>
     </section>
 
-    <section class="access-hours paper-section" aria-labelledby="hours-title">
-      <div class="access-reading reveal">
-        <h2 id="hours-title" data-key="hours-heading">営業時間</h2>
-        <div class="access-hours__details">
-          <p data-key="hours-lunch-access">昼 11:00–15:00（定食・ラーメン）</p>
-          <p data-key="hours-night-access">夜 15:00–24:00（全メニュー）</p>
-          <p data-key="hours-closed-access">定休日 火曜日</p>
-          <p data-key="hours-last-entry-access">最終入店・ラストオーダー 23:40</p>
-        </div>
-        <a class="line-link" href="tel:+66961479518" data-action="phone" data-key="call-store">電話する</a>
-      </div>
-    </section>
     <section id="faq" class="about-amenities paper-section ramen-faq" aria-labelledby="access-faq-title">
       <div class="about-amenities__inner reveal">
         <h2 id="access-faq-title" data-key="faq-heading">よくある質問</h2>
