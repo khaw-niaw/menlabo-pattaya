@@ -4319,3 +4319,31 @@ html[lang="ja"] .news-list h3 span + span { margin-left: 0; }
 .menu-category__feature figcaption { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; font-size: 18px; font-weight: 700; }
 html[lang="ja"] body { word-break: auto-phrase; }
 h1, h2, h3, h4, p, li, figcaption, dd { text-wrap: pretty; }
+
+/* 2026-12-29 最初の画面の3品：部門ごとの1位（品名と価格つき） */
+.hero__dishes { display: block; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 0, 0, 0.8); }
+.hero__dishes > p { margin: 0 0 8px; font-size: 16px; text-align: center; }
+.hero__dishes ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hero__dishes li { display: flex; flex-direction: column; align-items: center; font-size: 16px; line-height: 1.5; text-align: center; }
+.hero__dishes li img { margin-bottom: 6px; }
+.hero__rank { font-weight: 700; }
+.hero__dishes li { align-items: stretch; min-width: 0; }
+.hero__dish-name { word-break: normal; overflow-wrap: anywhere; }
+@media (max-width: 991px) {
+  .hero .quick-links { grid-row: 4; margin-bottom: 0; }
+  .hero__dishes { display: block; grid-row: 5; margin: 16px 16px 24px; }
+  .hero .hero__message { margin-top: 76px; font-size: clamp(20px, min(7vw, 3.6svh), 32px); line-height: 1.7; }
+}
+@media (min-width: 992px) {
+  .hero__dishes { right: calc(12vw + 190px); bottom: 104px; width: min(38vw, 520px); }
+}
+@media (min-width: 992px) {
+  .hero__hours { justify-self: start; width: max-content; }
+  .hero__dishes { right: calc(12vw + 230px); width: min(36vw, 500px); }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .hero__dishes { bottom: 128px; width: 380px; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  html[lang="th"] .hero__dishes { right: calc(12vw + 270px); width: 340px; }
+}
